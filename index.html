@@ -285,7 +285,6 @@
                         });
                         if (!authError && authData && authData.user) {
                             const emailName = authData.user.email.split('@')[0];
-                            // Cek apakah email/username ini terdaftar di tabel users untuk menentukan rolenya
                             const { data: dbUser } = await sb
                                 .from('users')
                                 .select('*')
@@ -325,7 +324,6 @@
                     ]);
                     if (resMaster.error) throw resMaster.error;
                     if (resTrx.error) throw resTrx.error;
-                    if (resUsers.error) throw resUsers.error;
 
                     const ceklisMapped = (resCeklis.data || []).map(c => ({
                         id: c.id,
@@ -521,7 +519,13 @@
                 }
 
                 if (action === 'saveUser') {
-                    const { error } = await sb.from('users').upsert(payload, { onConflict: 'id_user' });
+                    const userRow = {
+                        id_user: String(payload.id_user || ('U' + new Date().getTime())).trim(),
+                        username: String(payload.username || '').trim(),
+                        password: String(payload.password || ''),
+                        role: String(payload.role || 'staff').trim()
+                    };
+                    const { error } = await sb.from('users').upsert(userRow, { onConflict: 'id_user' });
                     if (error) throw error;
                     return { status: 'success' };
                 }
@@ -967,7 +971,7 @@
                 showLoading(true, "Menghapus...");
                 const res = await fetchGAS('deleteBarang', {id});
                 if(res.status === 'success') { await loadAppData(); showMessage("Sukses", "Barang berhasil dihapus.", "success"); }
-                else { showMessage("Gagal", "Terjadi kesalahan saat menghapus data.", "error"); }
+                else { showMessage("Gagal", res.message || "Terjadi kesalahan saat menghapus data.", "error"); }
                 showLoading(false);
                 switchView('master');
             });
@@ -995,7 +999,7 @@
             showLoading(true, "Menyimpan...");
             const res = await fetchGAS('saveBarang', data);
             if(res.status === 'success') { await loadAppData(); showMessage("Sukses", "Data barang berhasil disimpan.", "success"); }
-            else { showMessage("Gagal", "Terjadi kesalahan sistem.", "error"); }
+            else { showMessage("Gagal", res.message || "Terjadi kesalahan sistem.", "error"); }
             showLoading(false);
             switchView('master');
         }
@@ -1056,7 +1060,7 @@
                     showLoading(true, `Mengimpor ${mappedData.length} data...`);
                     const res = await fetchGAS('importBarang', mappedData);
                     if(res.status === 'success') { await loadAppData(); showMessage("Sukses", `Berhasil mengimpor ${mappedData.length} data.`, "success"); switchView('master'); } 
-                    else { showMessage("Gagal", "Gagal menyimpan ke server.", "error"); }
+                    else { showMessage("Gagal", res.message || "Gagal menyimpan ke server.", "error"); }
                 } catch (err) { showMessage("Error", "Gagal membaca format file Excel.", "error"); } 
                 finally { showLoading(false); e.target.value = null; }
             };
@@ -1181,7 +1185,7 @@
                 showLoading(true, "Menyimpan Transaksi...");
                 const res = await fetchGAS('saveTransaksiBulk', state.cartTrx);
                 if(res.status === 'success') { state.cartTrx = []; await loadAppData(); showMessage("Sukses", "Transaksi berhasil disimpan!", "success"); } 
-                else { showMessage("Gagal", "Transaksi gagal disimpan ke database.", "error"); }
+                else { showMessage("Gagal", res.message || "Transaksi gagal disimpan ke database.", "error"); }
                 showLoading(false); switchView(jenis === 'Masuk' ? 'trx_masuk' : 'trx_keluar');
             });
         }
@@ -1223,7 +1227,7 @@
                     if (payloadBulk.length > 0) {
                         const res = await fetchGAS('saveTransaksiBulk', payloadBulk);
                         if(res.status === 'success') { await loadAppData(); showMessage("Sukses", `Memproses ${payloadBulk.length} transaksi massal berhasil.`, "success"); } 
-                        else { showMessage("Gagal", "Gagal menyimpan transaksi massal.", "error"); }
+                        else { showMessage("Gagal", res.message || "Gagal menyimpan transaksi massal.", "error"); }
                     } else { showMessage("Perhatian", "Tidak ada data valid yang cocok dengan Master Barang.", "info"); }
                     switchView(jenis === 'Masuk' ? 'trx_masuk' : 'trx_keluar');
                 } catch(err) { showMessage("Gagal", "Gagal membaca format file Excel.", "error"); } finally { showLoading(false); e.target.value = null; }
@@ -1312,7 +1316,7 @@
                 showLoading(true, "Memproses Transfer Stok...");
                 const res = await fetchGAS('saveTransferBulk', payloadTransfer);
                 if(res.status === 'success') { await loadAppData(); showMessage("Sukses", "Transfer stok berhasil diproses!", "success"); switchView('transfer'); } 
-                else { showMessage("Gagal", "Gagal melakukan transfer stok.", "error"); }
+                else { showMessage("Gagal", res.message || "Gagal melakukan transfer stok.", "error"); }
                 showLoading(false);
             });
         }
@@ -1422,7 +1426,7 @@
                     keterangan: `[${gudang}] ${document.getElementById('adjKeterangan').value}`
                 });
                 if(res.status === 'success') { await loadAppData(); showMessage("Sukses", "Penyesuaian stok berhasil.", "success"); }
-                else { showMessage("Gagal", "Gagal menyimpan penyesuaian.", "error"); }
+                else { showMessage("Gagal", res.message || "Gagal menyimpan penyesuaian.", "error"); }
                 showLoading(false); switchView('adjustment');
             });
         }
@@ -2098,7 +2102,7 @@
 
         function renderUsers() {
             let tr = state.usersData.map(u => `<tr class="border-b"><td class="p-3 text-sm">${u.username}</td><td class="p-3 text-sm capitalize font-bold">${u.role}</td><td class="p-3 text-sm text-gray-400">********</td><td class="p-3 text-sm"><button onclick="editUser('${u.id_user}')" class="text-blue-500 mr-2"><i class="fas fa-edit"></i></button>${u.username!=='admin'?`<button onclick="deleteUser('${u.id_user}')" class="text-red-500"><i class="fas fa-trash"></i></button>`:''}</td></tr>`).join('');
-            return `<div class="bg-white rounded-xl shadow-sm border overflow-hidden flex flex-col h-full max-w-4xl mx-auto"><div class="p-4 border-b flex justify-between bg-gray-50"><h3 class="font-semibold">Manajemen Pengguna</h3><button onclick="openFormUser()" class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded text-sm transition-colors"><i class="fas fa-user-plus mr-1"></i> Tambah User</button></div><div class="flex-1 overflow-auto p-4"><table class="w-full text-left border"><thead class="bg-gray-100"><tr><th class="p-3 font-semibold text-sm">Username</th><th class="p-3 font-semibold text-sm">Role</th><th class="p-3 font-semibold text-sm">Password</th><th class="p-3 font-semibold text-sm">Aksi</th></tr></thead><tbody>${tr}</tbody></table></div></div><div id="modalUser" class="fixed inset-0 bg-black/60 hidden z-50 flex items-center justify-center p-4"><div class="bg-white rounded-xl shadow-2xl w-full max-w-sm overflow-hidden modal-animate"><div class="p-4 border-b flex justify-between bg-gray-50"><h3 class="font-bold" id="modalUserTitle">Tambah User</h3><button onclick="closeModal('modalUser')" class="text-gray-500 hover:text-red-500"><i class="fas fa-times"></i></button></div><form onsubmit="saveUser(event)" class="p-4"><input type="hidden" id="formUserId"><div class="mb-3"><label class="block text-xs font-bold mb-1">Username</label><input type="text" id="formUsername" class="w-full px-3 py-2 border rounded focus:outline-none focus:border-purple-500" required></div><div class="mb-3"><label class="block text-xs font-bold mb-1">Password</label><input type="text" id="formPassword" class="w-full px-3 py-2 border rounded focus:outline-none focus:border-purple-500" required></div><div class="mb-4"><label class="block text-xs font-bold mb-1">Role</label><select id="formRole" class="w-full px-3 py-2 border rounded"><option value="staff">Staff</option><option value="admin">Super Admin</option></select></div><div class="mt-4 flex justify-end gap-2"><button type="button" onclick="closeModal('modalUser')" class="px-4 py-2 border rounded hover:bg-gray-50">Batal</button><button type="submit" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded">Simpan</button></div></form></div></div>`;
+            return `<div class="bg-white rounded-xl shadow-sm border overflow-hidden flex flex-col h-full max-w-4xl mx-auto"><div class="p-4 border-b flex justify-between bg-gray-50"><h3 class="font-semibold">Manajemen Pengguna</h3><button onclick="openFormUser()" class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded text-sm transition-colors"><i class="fas fa-user-plus mr-1"></i> Tambah User</button></div><div class="flex-1 overflow-auto p-4"><table class="w-full text-left border"><thead class="bg-gray-100"><tr><th class="p-3 font-semibold text-sm">Username</th><th class="p-3 font-semibold text-sm">Role</th><th class="p-3 font-semibold text-sm">Password</th><th class="p-3 font-semibold text-sm">Aksi</th></tr></thead><tbody>${tr || '<tr><td colspan="4" class="p-4 text-center text-sm text-gray-500">Belum ada data user di tabel users</td></tr>'}</tbody></table></div></div><div id="modalUser" class="fixed inset-0 bg-black/60 hidden z-50 flex items-center justify-center p-4"><div class="bg-white rounded-xl shadow-2xl w-full max-w-sm overflow-hidden modal-animate"><div class="p-4 border-b flex justify-between bg-gray-50"><h3 class="font-bold" id="modalUserTitle">Tambah User</h3><button onclick="closeModal('modalUser')" class="text-gray-500 hover:text-red-500"><i class="fas fa-times"></i></button></div><form onsubmit="saveUser(event)" class="p-4"><input type="hidden" id="formUserId"><div class="mb-3"><label class="block text-xs font-bold mb-1">Username</label><input type="text" id="formUsername" class="w-full px-3 py-2 border rounded focus:outline-none focus:border-purple-500" required></div><div class="mb-3"><label class="block text-xs font-bold mb-1">Password</label><input type="text" id="formPassword" class="w-full px-3 py-2 border rounded focus:outline-none focus:border-purple-500" required></div><div class="mb-4"><label class="block text-xs font-bold mb-1">Role</label><select id="formRole" class="w-full px-3 py-2 border rounded"><option value="staff">Staff</option><option value="admin">Super Admin</option></select></div><div class="mt-4 flex justify-end gap-2"><button type="button" onclick="closeModal('modalUser')" class="px-4 py-2 border rounded hover:bg-gray-50">Batal</button><button type="submit" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded">Simpan</button></div></form></div></div>`;
         }
 
         function openFormUser(u = null) {
@@ -2117,17 +2121,22 @@
                 showLoading(true, "Menghapus User...");
                 const res = await fetchGAS('deleteUser', {id});
                 if(res.status === 'success') { await loadAppData(); showMessage("Sukses", "User berhasil dihapus.", "success"); }
-                else { showMessage("Gagal", "Gagal menghapus user.", "error"); }
+                else { showMessage("Gagal", res.message || "Gagal menghapus user.", "error"); }
                 showLoading(false); switchView('users');
             });
         }
 
         async function saveUser(e) {
             e.preventDefault();
+            const userId = document.getElementById('formUserId').value;
+            const usernameVal = document.getElementById('formUsername').value.trim();
+            const passwordVal = document.getElementById('formPassword').value;
+            const roleVal = document.getElementById('formRole').value;
+
             closeModal('modalUser'); showLoading(true, "Menyimpan User...");
-            const res = await fetchGAS('saveUser', { id_user: document.getElementById('formUserId').value, username: document.getElementById('formUsername').value, password: document.getElementById('formPassword').value, role: document.getElementById('formRole').value });
+            const res = await fetchGAS('saveUser', { id_user: userId, username: usernameVal, password: passwordVal, role: roleVal });
             if(res.status === 'success') { await loadAppData(); showMessage("Sukses", "Data User berhasil disimpan.", "success"); }
-            else { showMessage("Gagal", "Terjadi kesalahan sistem saat menyimpan user.", "error"); }
+            else { showMessage("Gagal", res.message || "Terjadi kesalahan sistem saat menyimpan user.", "error"); }
             showLoading(false); switchView('users');
         }
 
@@ -2378,7 +2387,7 @@
                     showMessage("Sukses", "Laporan barang waste berhasil disimpan!", "success");
                     switchView('waste');
                 } else {
-                    showMessage("Gagal", "Gagal menyimpan data waste.", "error");
+                    showMessage("Gagal", res.message || "Gagal menyimpan data waste.", "error");
                 }
                 showLoading(false);
             });
