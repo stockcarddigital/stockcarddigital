@@ -87,11 +87,11 @@
                 </div>
 
                 <!-- Tab Switcher Masuk / Daftar -->
-                <div class="flex border-b border-gray-200 mb-5">
-                    <button type="button" id="tabLoginBtn" onclick="switchAuthMode('login')" class="flex-1 py-2 text-sm font-bold text-blue-600 border-b-2 border-blue-600 transition-colors">
+                <div class="flex border-b border-gray-200 mb-5 relative z-10">
+                    <button type="button" id="tabLoginBtn" onclick="switchAuthMode('login')" class="flex-1 py-2.5 text-sm font-bold text-blue-600 border-b-2 border-blue-600 transition-colors cursor-pointer">
                         Masuk
                     </button>
-                    <button type="button" id="tabRegisterBtn" onclick="switchAuthMode('register')" class="flex-1 py-2 text-sm font-semibold text-gray-500 hover:text-gray-700 transition-colors">
+                    <button type="button" id="tabRegisterBtn" onclick="switchAuthMode('register')" class="flex-1 py-2.5 text-sm font-semibold text-gray-500 hover:text-gray-700 transition-colors cursor-pointer">
                         Daftar Akun
                     </button>
                 </div>
@@ -106,11 +106,29 @@
                         <label class="block text-gray-700 text-sm font-bold mb-2">Password</label>
                         <input type="password" id="loginPass" placeholder="Masukkan password" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
                     </div>
-                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-4 rounded-lg transition duration-200 shadow-sm">
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-4 rounded-lg transition duration-200 shadow-sm cursor-pointer">
                         <i class="fas fa-sign-in-alt mr-1.5"></i> Masuk
                     </button>
                     <p class="text-center text-xs text-gray-500 mt-4">
-                        Belum punya akun? <button type="button" onclick="switchAuthMode('register')" class="text-blue-600 font-bold hover:underline">Daftar dengan Email di sini</button>
+                        Belum punya akun? <button type="button" onclick="switchAuthMode('register')" class="text-blue-600 font-bold hover:underline cursor-pointer">Daftar dengan Email di sini</button>
+                    </p>
+                </form>
+
+                <!-- Form Daftar Akun Baru -->
+                <form id="registerForm" onsubmit="handleRegister(event)" class="hidden">
+                    <div class="mb-3">
+                        <label class="block text-gray-700 text-sm font-bold mb-1.5">Email</label>
+                        <input type="email" id="regEmail" placeholder="nama@email.com" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-gray-700 text-sm font-bold mb-1.5">Password</label>
+                        <input type="password" id="regPass" minlength="6" placeholder="Minimal 6 karakter" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+                    </div>
+                    <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-lg transition duration-200 shadow-sm cursor-pointer">
+                        <i class="fas fa-user-plus mr-1.5"></i> Daftar Sekarang
+                    </button>
+                    <p class="text-center text-xs text-gray-500 mt-4">
+                        Sudah punya akun? <button type="button" onclick="switchAuthMode('login')" class="text-blue-600 font-bold hover:underline cursor-pointer">Masuk di sini</button>
                     </p>
                 </form>
 
@@ -292,349 +310,43 @@
         function closeCustomConfirm() { document.getElementById('customConfirmModal').classList.add('hidden'); activeConfirmCallback = null; }
         function executeConfirm() { if (activeConfirmCallback) activeConfirmCallback(); closeCustomConfirm(); }
 
-        // =========================================================================
-        // ADAPTER DATABASE SUPABASE (Mendukung Login Tabel Users & Supabase Auth)
-        // =========================================================================
-        function isSupabaseConfigured() {
-            return SUPABASE_URL && !SUPABASE_URL.includes("ISI_PROJECT_URL_ANDA") &&
-                   SUPABASE_KEY && !SUPABASE_KEY.includes("ISI_ANON_PUBLIC_KEY_ANDA");
+        function switchAuthMode(mode) {
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const tabLogin = document.getElementById('tabLoginBtn');
+            const tabRegister = document.getElementById('tabRegisterBtn');
+            const subtitle = document.getElementById('authSubtitle');
+
+            if (mode === 'register') {
+                loginForm.classList.add('hidden');
+                registerForm.classList.remove('hidden');
+                tabRegister.className = 'flex-1 py-2.5 text-sm font-bold text-emerald-600 border-b-2 border-emerald-600 transition-colors cursor-pointer';
+                tabLogin.className = 'flex-1 py-2.5 text-sm font-semibold text-gray-500 hover:text-gray-700 transition-colors cursor-pointer';
+                if (subtitle) subtitle.innerText = 'Buat akun baru menggunakan Email';
+            } else {
+                registerForm.classList.add('hidden');
+                loginForm.classList.remove('hidden');
+                tabLogin.className = 'flex-1 py-2.5 text-sm font-bold text-blue-600 border-b-2 border-blue-600 transition-colors cursor-pointer';
+                tabRegister.className = 'flex-1 py-2.5 text-sm font-semibold text-gray-500 hover:text-gray-700 transition-colors cursor-pointer';
+                if (subtitle) subtitle.innerText = 'Silakan login menggunakan Email atau Username';
+            }
         }
 
-        async function fetchGAS(action, payload = {}) {
-            try {
-                if (!isSupabaseConfigured()) {
-                    return { status: 'error', message: 'Konfigurasi SUPABASE_URL dan SUPABASE_KEY belum diisi pada file index.html!' };
-                }
+        async function handleRegister(e) {
+            e.preventDefault();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPass').value;
 
-                const sb = getSupabaseClient();
-
-                if (action === 'login') {
-                    const inputUser = String(payload.username || '').trim();
-                    const inputPass = String(payload.password || '');
-
-                    // 1. Jika input berbentuk email, coba autentikasi via Supabase Auth
-                    if (inputUser.includes('@')) {
-                        const { data: authData, error: authErr } = await sb.auth.signInWithPassword({
-                            email: inputUser,
-                            password: inputPass
-                        });
-
-                        if (!authErr && authData && authData.user) {
-                            const { data: profile } = await sb
-                                .from('users')
-                                .select('*')
-                                .eq('username', inputUser)
-                                .maybeSingle();
-
-                            return {
-                                status: 'success',
-                                data: {
-                                    id_user: authData.user.id,
-                                    username: authData.user.email,
-                                    role: profile?.role || 'admin'
-                                }
-                            };
-                        }
-                    }
-
-                    // 2. Login via tabel public.users (Username / Email & Password)
-                    const { data, error } = await sb
-                        .from('users')
-                        .select('*')
-                        .eq('username', inputUser)
-                        .eq('password', inputPass)
-                        .maybeSingle();
-
-                    if (error) throw error;
-                    if (!data) return { status: 'error', message: 'Email/Username atau Password salah! Silakan daftar akun terlebih dahulu.' };
-                    return { status: 'success', data };
-                }
-
-                if (action === 'register') {
-                    const email = String(payload.email || '').trim().toLowerCase();
-                    const password = String(payload.password || '');
-                    const role = 'admin';
-
-                    // Cek apakah email/username sudah terdaftar di tabel public.users
-                    const { data: existingUser } = await sb
-                        .from('users')
-                        .select('id_user')
-                        .eq('username', email)
-                        .maybeSingle();
-
-                    if (existingUser) {
-                        throw new Error('Email ini sudah terdaftar. Silakan langsung masuk melalui tab Masuk.');
-                    }
-
-                    // 1. Coba daftarkan ke Supabase Auth (jika kena rate limit email, lanjut simpan ke tabel users)
-                    let authUserId = 'U' + new Date().getTime();
-                    const { data: signUpData, error: signUpError } = await sb.auth.signUp({
-                        email: email,
-                        password: password
-                    });
-
-                    if (signUpError) {
-                        const errMsg = String(signUpError.message || '').toLowerCase();
-                        const isRateLimit = errMsg.includes('rate limit') || signUpError.status === 429;
-                        if (!isRateLimit) {
-                            throw new Error(signUpError.message);
-                        }
-                    } else if (signUpData && signUpData.user && signUpData.user.id) {
-                        authUserId = signUpData.user.id;
-                    }
-
-                    // 2. Simpan langsung ke tabel public.users di database Supabase
-                    const { error: dbErr } = await sb.from('users').upsert({
-                        id_user: authUserId,
-                        username: email,
-                        password: password,
-                        role: role
-                    }, { onConflict: 'username' });
-
-                    if (dbErr) throw dbErr;
-
-                    return {
-                        status: 'success',
-                        data: {
-                            id_user: authUserId,
-                            username: email,
-                            role: role
-                        }
-                    };
-                }
-
-                if (action === 'getData') {
-                    const [resMaster, resTrx, resUsers, resCeklis] = await Promise.all([
-                        sb.from('master_barang').select('*').order('nama_barang', { ascending: true }),
-                        sb.from('transaksi').select('*').order('id', { ascending: false }),
-                        sb.from('users').select('*'),
-                        sb.from('ceklis_gudang').select('*').order('tanggal', { ascending: false })
-                    ]);
-                    if (resMaster.error) throw resMaster.error;
-                    if (resTrx.error) throw resTrx.error;
-
-                    const ceklisMapped = (resCeklis.data || []).map(c => ({
-                        id: c.id,
-                        formId: c.form_id,
-                        formNama: c.form_nama,
-                        tanggal: c.tanggal,
-                        waktu: c.waktu,
-                        suhu: c.suhu,
-                        ref: c.ref,
-                        catatan: c.catatan,
-                        petugas: c.petugas,
-                        hasil: c.hasil || []
-                    }));
-
-                    return {
-                        status: 'success',
-                        data: {
-                            master: resMaster.data || [],
-                            transaksi: resTrx.data || [],
-                            users: resUsers.data || [],
-                            ceklis: ceklisMapped
-                        }
-                    };
-                }
-
-                if (action === 'saveBarang') {
-                    const row = {
-                        id_barang: String(payload.id_barang).trim(),
-                        nama_barang: String(payload.nama_barang).trim(),
-                        kategori: String(payload.kategori || 'umum').trim().toLowerCase(),
-                        satuan: String(payload.satuan || 'PCS').trim(),
-                        stok_utama: parseInt(payload.stok_utama) || 0,
-                        stok_cadangan: parseInt(payload.stok_cadangan) || 0,
-                        batas_rop: parseInt(payload.batas_rop) || 0
-                    };
-                    const { error } = await sb.from('master_barang').upsert(row, { onConflict: 'id_barang' });
-                    if (error) throw error;
-                    return { status: 'success' };
-                }
-
-                if (action === 'deleteBarang') {
-                    const { error } = await sb.from('master_barang').delete().eq('id_barang', payload.id);
-                    if (error) throw error;
-                    return { status: 'success' };
-                }
-
-                if (action === 'importBarang') {
-                    const { error } = await sb.from('master_barang').upsert(payload, { onConflict: 'id_barang' });
-                    if (error) throw error;
-                    return { status: 'success' };
-                }
-
-                if (action === 'saveTransaksiBulk') {
-                    const rowsToInsert = payload.map(item => ({
-                        tanggal: item.tanggal,
-                        waktu: item.waktu,
-                        jenis: item.jenis,
-                        id_barang: item.id_barang,
-                        nama_barang: item.nama_barang,
-                        qty: parseInt(item.qty) || 0,
-                        petugas: item.petugas,
-                        keterangan: item.keterangan || '',
-                        foto: item.foto || ''
-                    }));
-
-                    const { error: insErr } = await sb.from('transaksi').insert(rowsToInsert);
-                    if (insErr) throw insErr;
-
-                    for (let item of payload) {
-                        const qty = parseInt(item.qty) || 0;
-                        if (qty <= 0) continue;
-
-                        const { data: brg } = await sb
-                            .from('master_barang')
-                            .select('stok_utama, stok_cadangan')
-                            .eq('id_barang', item.id_barang)
-                            .single();
-
-                        if (brg) {
-                            const isCadangan = String(item.gudang || item.keterangan || '').toLowerCase().includes('cadangan');
-                            let sUtama = parseInt(brg.stok_utama) || 0;
-                            let sCadangan = parseInt(brg.stok_cadangan) || 0;
-
-                            if (item.jenis === 'Masuk') {
-                                if (isCadangan) sCadangan += qty; else sUtama += qty;
-                            } else if (item.jenis === 'Keluar') {
-                                if (isCadangan) sCadangan = Math.max(0, sCadangan - qty);
-                                else sUtama = Math.max(0, sUtama - qty);
-                            }
-
-                            await sb
-                                .from('master_barang')
-                                .update({ stok_utama: sUtama, stok_cadangan: sCadangan })
-                                .eq('id_barang', item.id_barang);
-                        }
-                    }
-                    return { status: 'success' };
-                }
-
-                if (action === 'saveTransferBulk') {
-                    const rowsToInsert = payload.items.map(item => ({
-                        tanggal: item.tanggal,
-                        waktu: item.waktu,
-                        jenis: item.jenis,
-                        id_barang: item.id_barang,
-                        nama_barang: item.nama_barang,
-                        qty: parseInt(item.qty) || 0,
-                        petugas: item.petugas,
-                        keterangan: item.keterangan || ''
-                    }));
-
-                    const { error: insErr } = await sb.from('transaksi').insert(rowsToInsert);
-                    if (insErr) throw insErr;
-
-                    const { data: brg } = await sb
-                        .from('master_barang')
-                        .select('stok_utama, stok_cadangan')
-                        .eq('id_barang', payload.id_barang)
-                        .single();
-
-                    if (brg) {
-                        const qty = parseInt(payload.qty) || 0;
-                        let sUtama = parseInt(brg.stok_utama) || 0;
-                        let sCadangan = parseInt(brg.stok_cadangan) || 0;
-
-                        if (payload.dari === 'Gudang Utama' && payload.tujuan === 'Gudang Cadangan') {
-                            sUtama = Math.max(0, sUtama - qty);
-                            sCadangan += qty;
-                        } else if (payload.dari === 'Gudang Cadangan' && payload.tujuan === 'Gudang Utama') {
-                            sCadangan = Math.max(0, sCadangan - qty);
-                            sUtama += qty;
-                        }
-
-                        await sb
-                            .from('master_barang')
-                            .update({ stok_utama: sUtama, stok_cadangan: sCadangan })
-                            .eq('id_barang', payload.id_barang);
-                    }
-                    return { status: 'success' };
-                }
-
-                if (action === 'saveAdjustment') {
-                    const { data: brg } = await sb
-                        .from('master_barang')
-                        .select('stok_utama, stok_cadangan')
-                        .eq('id_barang', payload.id_barang)
-                        .single();
-
-                    let sUtama = parseInt(brg?.stok_utama) || 0;
-                    let sCadangan = parseInt(brg?.stok_cadangan) || 0;
-                    const stokBaru = parseInt(payload.stok_baru) || 0;
-                    const isCadangan = String(payload.gudang || '').toLowerCase().includes('cadangan');
-                    const selisih = isCadangan ? (stokBaru - sCadangan) : (stokBaru - sUtama);
-
-                    if (isCadangan) sCadangan = stokBaru;
-                    else sUtama = stokBaru;
-
-                    await sb
-                        .from('master_barang')
-                        .update({ stok_utama: sUtama, stok_cadangan: sCadangan })
-                        .eq('id_barang', payload.id_barang);
-
-                    const { error: insErr } = await sb.from('transaksi').insert([{
-                        tanggal: payload.tanggal,
-                        waktu: payload.waktu,
-                        jenis: 'Penyesuaian',
-                        id_barang: payload.id_barang,
-                        nama_barang: payload.nama_barang,
-                        qty: selisih,
-                        petugas: payload.petugas,
-                        keterangan: `${payload.keterangan} (Stok Baru: ${stokBaru})`
-                    }]);
-                    if (insErr) throw insErr;
-                    return { status: 'success' };
-                }
-
-                if (action === 'saveCeklis') {
-                    const row = {
-                        id: payload.id,
-                        form_id: payload.formId,
-                        form_nama: payload.formNama,
-                        tanggal: payload.tanggal,
-                        waktu: payload.waktu,
-                        suhu: payload.suhu || '',
-                        ref: payload.ref || '',
-                        catatan: payload.catatan || '',
-                        petugas: payload.petugas,
-                        hasil: payload.hasil || []
-                    };
-                    const { error } = await sb.from('ceklis_gudang').upsert(row, { onConflict: 'id' });
-                    if (error) throw error;
-                    return { status: 'success' };
-                }
-
-                if (action === 'saveUser') {
-                    const userRow = {
-                        id_user: String(payload.id_user || ('U' + new Date().getTime())).trim(),
-                        username: String(payload.username || '').trim(),
-                        password: String(payload.password || ''),
-                        role: String(payload.role || 'staff').trim()
-                    };
-                    const { error } = await sb.from('users').upsert(userRow, { onConflict: 'id_user' });
-                    if (error) throw error;
-                    return { status: 'success' };
-                }
-
-                if (action === 'deleteUser') {
-                    const { error } = await sb.from('users').delete().eq('id_user', payload.id);
-                    if (error) throw error;
-                    return { status: 'success' };
-                }
-
-                return { status: 'error', message: 'Aksi tidak dikenal.' };
-            } catch (e) {
-                console.error('Supabase Error:', e);
-                const rawMsg = String(e.message || '');
-                if (rawMsg.toLowerCase().includes('permission denied')) {
-                    return {
-                        status: 'error',
-                        message: 'Izin tabel Supabase ditolak (permission denied). Buka SQL Editor di Supabase dan jalankan: GRANT ALL ON ALL TABLES IN SCHEMA public TO anon, authenticated;'
-                    };
-                }
-                return { status: 'error', message: rawMsg || 'Gagal terhubung ke Supabase.' };
+            showLoading(true, "Mendaftarkan Akun...");
+            const res = await fetchGAS('register', { email, password });
+            if (res.status === 'success') {
+                state.user = res.data;
+                await loadAppData();
+                initAppUI();
+                showMessage("Pendaftaran Berhasil", "Akun berhasil dibuat dan tersimpan di database!", "success");
+            } else {
+                showLoading(false);
+                showMessage("Pendaftaran Gagal", res.message || "Gagal mendaftarkan akun.", "error");
             }
         }
 // ... existing code ... -->
