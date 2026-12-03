@@ -355,7 +355,18 @@
                     const password = String(payload.password || '');
                     const role = 'admin';
 
-                    // 1. Daftarkan ke Supabase Auth (Authentication -> Users)
+                    // Cek apakah email/username sudah terdaftar di tabel public.users
+                    const { data: existingUser } = await sb
+                        .from('users')
+                        .select('id_user')
+                        .eq('username', email)
+                        .maybeSingle();
+
+                    if (existingUser) {
+                        throw new Error('Email ini sudah terdaftar. Silakan langsung masuk melalui tab Masuk.');
+                    }
+
+                    // 1. Coba daftarkan ke Supabase Auth (jika kena rate limit email, lanjut simpan ke tabel users)
                     let authUserId = 'U' + new Date().getTime();
                     const { data: signUpData, error: signUpError } = await sb.auth.signUp({
                         email: email,
@@ -363,9 +374,12 @@
                     });
 
                     if (signUpError) {
-                        throw new Error(signUpError.message);
-                    }
-                    if (signUpData && signUpData.user && signUpData.user.id) {
+                        const errMsg = String(signUpError.message || '').toLowerCase();
+                        const isRateLimit = errMsg.includes('rate limit') || signUpError.status === 429;
+                        if (!isRateLimit) {
+                            throw new Error(signUpError.message);
+                        }
+                    } else if (signUpData && signUpData.user && signUpData.user.id) {
                         authUserId = signUpData.user.id;
                     }
 
