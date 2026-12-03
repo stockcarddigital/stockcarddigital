@@ -71,7 +71,6 @@
                     </div>
                 </div>
                 <div class="flex-1 bg-gray-200 p-2 sm:p-6 overflow-y-auto flex justify-center">
-                    <!-- Tampilan Pratinjau Visual Langsung (Kompatibel di Chrome Mobile & Desktop) -->
                     <div id="pdfVisualPreview" class="bg-white shadow-lg w-full max-w-3xl p-4 sm:p-8 min-h-full text-gray-800"></div>
                 </div>
             </div>
@@ -84,12 +83,12 @@
                         <img src="https://lh3.googleusercontent.com/d/1x2_dBn8VHGJ_nJHQS2nsYu8nYasjp94z=s400" alt="Logo" class="w-full h-full object-contain">
                     </div>
                     <h1 class="text-2xl font-bold text-gray-800">Stock Card Digital</h1>
-                    <p class="text-sm text-gray-500 mt-1">Silakan login untuk melanjutkan</p>
+                    <p class="text-sm text-gray-500 mt-1">Silakan login menggunakan Username atau Email</p>
                 </div>
                 <form id="loginForm" onsubmit="handleLogin(event)">
                     <div class="mb-4">
-                        <label class="block text-gray-700 text-sm font-bold mb-2">Username</label>
-                        <input type="text" id="loginUser" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Username / Email</label>
+                        <input type="text" id="loginUser" placeholder="admin atau email@domain.com" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
                     </div>
                     <div class="mb-6">
                         <label class="block text-gray-700 text-sm font-bold mb-2">Password</label>
@@ -123,8 +122,8 @@
                     <div class="w-8 h-8 rounded-full bg-slate-700 flex items-center justify-center">
                         <i class="fas fa-user text-sm"></i>
                     </div>
-                    <div>
-                        <p class="text-sm font-semibold" id="displayUsername">User</p>
+                    <div class="overflow-hidden">
+                        <p class="text-sm font-semibold truncate" id="displayUsername">User</p>
                         <p class="text-xs text-slate-400 capitalize" id="displayRole">Role</p>
                     </div>
                 </div>
@@ -159,7 +158,17 @@
         // =========================================================================
         const SUPABASE_URL = "https://gsnwbnemortxoxcylkph.supabase.co";
         const SUPABASE_KEY = "sb_publishable_pnFqF_Cq7qMnA9UecQhUGQ_3HppQ4YL";
-        
+        let sbClient = null;
+
+        function getSupabaseClient() {
+            if (sbClient) return sbClient;
+            if (typeof window !== 'undefined' && window.supabase && typeof window.supabase.createClient === 'function') {
+                sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+                return sbClient;
+            }
+            throw new Error("Library Supabase gagal dimuat. Periksa koneksi internet atau URL CDN Supabase.");
+        }
+
         let state = {
             user: null, 
             masterBarang: [],
@@ -251,7 +260,7 @@
         function executeConfirm() { if (activeConfirmCallback) activeConfirmCallback(); closeCustomConfirm(); }
 
         // =========================================================================
-        // ADAPTER DATABASE SUPABASE (Menggantikan Google Apps Script)
+        // ADAPTER DATABASE SUPABASE (Mendukung Login Tabel Users & Supabase Auth)
         // =========================================================================
         function isSupabaseConfigured() {
             return !SUPABASE_URL.includes("ISI_PROJECT_URL_ANDA") && !SUPABASE_KEY.includes("ISI_ANON_PUBLIC_KEY_ANDA");
@@ -262,15 +271,48 @@
                 return { status: 'error', message: 'Harap isi SUPABASE_URL dan SUPABASE_KEY terlebih dahulu pada kode!' };
             }
             try {
+                const sb = getSupabaseClient();
+
                 if (action === 'login') {
+                    const inputUser = String(payload.username || '').trim();
+                    const inputPass = String(payload.password || '');
+
+                    // 1. Jika input berformat email (@), coba login via Supabase Authentication terlebih dahulu
+                    if (inputUser.includes('@')) {
+                        const { data: authData, error: authError } = await sb.auth.signInWithPassword({
+                            email: inputUser,
+                            password: inputPass
+                        });
+                        if (!authError && authData && authData.user) {
+                            const emailName = authData.user.email.split('@')[0];
+                            // Cek apakah email/username ini terdaftar di tabel users untuk menentukan rolenya
+                            const { data: dbUser } = await sb
+                                .from('users')
+                                .select('*')
+                                .or(`username.eq.${inputUser},username.eq.${emailName}`)
+                                .maybeSingle();
+
+                            return {
+                                status: 'success',
+                                data: {
+                                    id_user: authData.user.id,
+                                    username: dbUser ? dbUser.username : emailName,
+                                    role: dbUser ? dbUser.role : 'admin'
+                                }
+                            };
+                        }
+                    }
+
+                    // 2. Login via tabel public.users (Username & Password)
                     const { data, error } = await sb
                         .from('users')
                         .select('*')
-                        .eq('username', payload.username)
-                        .eq('password', payload.password)
+                        .eq('username', inputUser)
+                        .eq('password', inputPass)
                         .maybeSingle();
+
                     if (error) throw error;
-                    if (!data) return { status: 'error', message: 'Username atau Password salah!' };
+                    if (!data) return { status: 'error', message: 'Username/Email atau Password salah! Pastikan user sudah dibuat di Supabase.' };
                     return { status: 'success', data };
                 }
 
@@ -352,7 +394,6 @@
                     const { error: insErr } = await sb.from('transaksi').insert(rowsToInsert);
                     if (insErr) throw insErr;
 
-                    // Update stok pada tabel master_barang
                     for (let item of payload) {
                         const qty = parseInt(item.qty) || 0;
                         if (qty <= 0) continue;
@@ -602,7 +643,11 @@
         }
 
         function handleLogout() {
-            showConfirm("Logout", "Apakah Anda yakin ingin keluar?", () => {
+            showConfirm("Logout", "Apakah Anda yakin ingin keluar?", async () => {
+                try {
+                    const sb = getSupabaseClient();
+                    await sb.auth.signOut();
+                } catch (e) {}
                 state = { user: null, masterBarang: [], transaksi: [], usersData: [], gudangList: ['Gudang Utama', 'Gudang Cadangan'], currentView: 'dashboard', chartInstance: null, cartTrx: [], wastePhotoBase64: '', wastePhotosMap: {} };
                 document.getElementById('loginScreen').classList.remove('hidden');
                 document.getElementById('sidebar').classList.add('hidden');
@@ -1516,7 +1561,6 @@
                     </div>
                     <div class="bg-white rounded-xl shadow-sm border flex-1 overflow-hidden flex flex-col">
                         <div class="flex-1 overflow-auto p-2">
-                            <!-- TABEL REKAPITULASI -->
                             <table class="w-full text-left whitespace-nowrap" id="reportTableRekap">
                                 <thead class="bg-slate-800 text-white sticky top-0 shadow-sm">
                                     <tr>
@@ -1532,7 +1576,6 @@
                                 </thead>
                                 <tbody id="rekapBody"></tbody>
                             </table>
-                            <!-- TABEL REPORT WASTE -->
                             <table class="w-full text-left whitespace-nowrap hidden" id="reportTableWaste">
                                 <thead class="bg-red-700 text-white sticky top-0 shadow-sm">
                                     <tr>
@@ -1548,7 +1591,6 @@
                                 </thead>
                                 <tbody id="reportWasteBody"></tbody>
                             </table>
-                            <!-- TABEL REPORT CEKLIS GUDANG HARIAN -->
                             <table class="w-full text-left whitespace-nowrap hidden" id="reportTableCeklis">
                                 <thead class="bg-emerald-700 text-white sticky top-0 shadow-sm">
                                     <tr>
@@ -1567,6 +1609,42 @@
                     </div>
                 </div>
             `;
+        }
+
+        function handleReportSearchInput(val) {
+            filterReport();
+            const dropdown = document.getElementById('reportSearchDropdown');
+            if (!dropdown) return;
+            const term = (val || '').toLowerCase().trim();
+            if (!term) {
+                dropdown.classList.add('hidden');
+                return;
+            }
+            const matches = state.masterBarang.filter(b =>
+                b.nama_barang.toLowerCase().includes(term) ||
+                b.id_barang.toLowerCase().includes(term)
+            ).slice(0, 12);
+
+            if (matches.length > 0) {
+                dropdown.innerHTML = matches.map(b => `
+                    <div class="live-search-item text-sm border-b" onclick="selectReportProduct('${b.nama_barang.replace(/'/g, "\\'")}')">
+                        <div class="font-semibold text-gray-800">${b.nama_barang}</div>
+                        <div class="text-xs text-gray-500">ID: ${b.id_barang} | Utama: ${b.stok_utama} | Cadangan: ${b.stok_cadangan}</div>
+                    </div>
+                `).join('');
+                dropdown.classList.remove('hidden');
+            } else {
+                dropdown.innerHTML = '<div class="p-2 text-xs text-gray-500 text-center">Produk tidak ditemukan</div>';
+                dropdown.classList.remove('hidden');
+            }
+        }
+
+        function selectReportProduct(namaBarang) {
+            const input = document.getElementById('filterNama');
+            const dropdown = document.getElementById('reportSearchDropdown');
+            if (input) input.value = namaBarang;
+            if (dropdown) dropdown.classList.add('hidden');
+            filterReport();
         }
 
         function handleReportBulanWasteChange(monthVal) {
@@ -1856,7 +1934,7 @@
 
                 let tableRows = [];
 
-                matchedItems.forEach((b, idx) => {
+                matchedItems.forEach((b) => {
                     let sUtamaAkhirReal = parseInt(b.stok_utama) || 0;
                     let sCadanganAkhirReal = parseInt(b.stok_cadangan) || 0;
 
@@ -2230,7 +2308,6 @@
                     const ctx = canvas.getContext('2d');
                     ctx.drawImage(img, 0, 0, w, h);
 
-                    // Kompresi otomatis ke JPEG kualitas 0.55 agar ukuran sangat ringan
                     const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.55);
                     state.wastePhotoBase64 = compressedDataUrl;
 
@@ -2493,7 +2570,6 @@
                     .filter(Boolean)
             ];
 
-            // Deduplikasi berdasarkan id record
             const uniqueMap = new Map();
             allRecords.forEach(r => { if (r && r.id) uniqueMap.set(r.id, r); });
             let historyList = Array.from(uniqueMap.values()).sort((a, b) => (b.tanggal + (b.waktu || '')).localeCompare(a.tanggal + (a.waktu || '')));
@@ -2528,7 +2604,6 @@
 
             return `
                 <div class="flex flex-col lg:flex-row gap-4 h-full">
-                    <!-- Kolom Kiri: Pilihan Form & Tambah Form Baru -->
                     <div class="w-full lg:w-1/4 flex flex-col gap-3">
                         <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4">
                             <div class="flex justify-between items-center border-b pb-2 mb-3">
@@ -2543,7 +2618,6 @@
                         </div>
                     </div>
 
-                    <!-- Kolom Kanan: Pengisian Form Ceklis & Riwayat -->
                     <div class="w-full lg:w-3/4 flex flex-col gap-4 overflow-y-auto">
                         <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4 sm:p-5">
                             <div class="border-b pb-3 mb-4 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
@@ -2600,7 +2674,6 @@
                             </form>
                         </div>
 
-                        <!-- Riwayat Ceklis Tersimpan -->
                         <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden flex flex-col">
                             <div class="p-4 border-b bg-gray-50 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                                 <h3 class="font-semibold text-gray-700 text-sm"><i class="fas fa-history text-blue-600 mr-1.5"></i>Riwayat Ceklis Tersimpan</h3>
@@ -2636,7 +2709,6 @@
                     </div>
                 </div>
 
-                <!-- Modal Tambah Form Ceklis Baru -->
                 <div id="modalTambahFormCeklis" class="fixed inset-0 bg-black/60 hidden z-50 flex items-center justify-center p-4">
                     <div class="bg-white rounded-xl shadow-2xl w-full max-w-md overflow-hidden modal-animate">
                         <div class="p-4 border-b bg-gray-50 flex justify-between items-center">
