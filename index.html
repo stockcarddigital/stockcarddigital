@@ -83,17 +83,7 @@
                         <img src="https://lh3.googleusercontent.com/d/1x2_dBn8VHGJ_nJHQS2nsYu8nYasjp94z=s400" alt="Logo" class="w-full h-full object-contain">
                     </div>
                     <h1 class="text-2xl font-bold text-gray-800">Stock Card Digital</h1>
-                    <p class="text-sm text-gray-500 mt-1" id="authSubtitle">Silakan login menggunakan Email atau Username</p>
-                </div>
-
-                <!-- Tab Switcher Masuk / Daftar -->
-                <div class="flex border-b border-gray-200 mb-5 relative z-10">
-                    <button type="button" id="tabLoginBtn" onclick="switchAuthMode('login')" class="flex-1 py-2.5 text-sm font-bold text-blue-600 border-b-2 border-blue-600 transition-colors cursor-pointer">
-                        Masuk
-                    </button>
-                    <button type="button" id="tabRegisterBtn" onclick="switchAuthMode('register')" class="flex-1 py-2.5 text-sm font-semibold text-gray-500 hover:text-gray-700 transition-colors cursor-pointer">
-                        Daftar Akun
-                    </button>
+                    <p class="text-sm text-gray-500 mt-1">Silakan login menggunakan Email atau Username</p>
                 </div>
 
                 <!-- Form Login -->
@@ -109,45 +99,6 @@
                     <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-4 rounded-lg transition duration-200 shadow-sm cursor-pointer">
                         <i class="fas fa-sign-in-alt mr-1.5"></i> Masuk
                     </button>
-                    <p class="text-center text-xs text-gray-500 mt-4">
-                        Belum punya akun? <button type="button" onclick="switchAuthMode('register')" class="text-blue-600 font-bold hover:underline cursor-pointer">Daftar dengan Email di sini</button>
-                    </p>
-                </form>
-
-                <!-- Form Daftar Akun Baru -->
-                <form id="registerForm" onsubmit="handleRegister(event)" class="hidden">
-                    <div class="mb-3">
-                        <label class="block text-gray-700 text-sm font-bold mb-1.5">Email</label>
-                        <input type="email" id="regEmail" placeholder="nama@email.com" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
-                    </div>
-                    <div class="mb-6">
-                        <label class="block text-gray-700 text-sm font-bold mb-1.5">Password</label>
-                        <input type="password" id="regPass" minlength="6" placeholder="Minimal 6 karakter" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
-                    </div>
-                    <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-lg transition duration-200 shadow-sm cursor-pointer">
-                        <i class="fas fa-user-plus mr-1.5"></i> Daftar Sekarang
-                    </button>
-                    <p class="text-center text-xs text-gray-500 mt-4">
-                        Sudah punya akun? <button type="button" onclick="switchAuthMode('login')" class="text-blue-600 font-bold hover:underline cursor-pointer">Masuk di sini</button>
-                    </p>
-                </form>
-
-                <!-- Form Daftar Akun Baru -->
-                <form id="registerForm" onsubmit="handleRegister(event)" class="hidden">
-                    <div class="mb-3">
-                        <label class="block text-gray-700 text-sm font-bold mb-1.5">Email</label>
-                        <input type="email" id="regEmail" placeholder="nama@email.com" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
-                    </div>
-                    <div class="mb-6">
-                        <label class="block text-gray-700 text-sm font-bold mb-1.5">Password</label>
-                        <input type="password" id="regPass" minlength="6" placeholder="Minimal 6 karakter" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
-                    </div>
-                    <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-lg transition duration-200 shadow-sm">
-                        <i class="fas fa-user-plus mr-1.5"></i> Daftar Sekarang
-                    </button>
-                    <p class="text-center text-xs text-gray-500 mt-4">
-                        Sudah punya akun? <button type="button" onclick="switchAuthMode('login')" class="text-blue-600 font-bold hover:underline">Masuk di sini</button>
-                    </p>
                 </form>
             </div>
         </div>
@@ -310,43 +261,2499 @@
         function closeCustomConfirm() { document.getElementById('customConfirmModal').classList.add('hidden'); activeConfirmCallback = null; }
         function executeConfirm() { if (activeConfirmCallback) activeConfirmCallback(); closeCustomConfirm(); }
 
-        function switchAuthMode(mode) {
-            const loginForm = document.getElementById('loginForm');
-            const registerForm = document.getElementById('registerForm');
-            const tabLogin = document.getElementById('tabLoginBtn');
-            const tabRegister = document.getElementById('tabRegisterBtn');
-            const subtitle = document.getElementById('authSubtitle');
+        function isSupabaseConfigured() {
+            return SUPABASE_URL && !SUPABASE_URL.includes("ISI_PROJECT_URL_ANDA") && SUPABASE_KEY && !SUPABASE_KEY.includes("ISI_ANON_PUBLIC_KEY_ANDA");
+        }
 
-            if (mode === 'register') {
-                loginForm.classList.add('hidden');
-                registerForm.classList.remove('hidden');
-                tabRegister.className = 'flex-1 py-2.5 text-sm font-bold text-emerald-600 border-b-2 border-emerald-600 transition-colors cursor-pointer';
-                tabLogin.className = 'flex-1 py-2.5 text-sm font-semibold text-gray-500 hover:text-gray-700 transition-colors cursor-pointer';
-                if (subtitle) subtitle.innerText = 'Buat akun baru menggunakan Email';
-            } else {
-                registerForm.classList.add('hidden');
-                loginForm.classList.remove('hidden');
-                tabLogin.className = 'flex-1 py-2.5 text-sm font-bold text-blue-600 border-b-2 border-blue-600 transition-colors cursor-pointer';
-                tabRegister.className = 'flex-1 py-2.5 text-sm font-semibold text-gray-500 hover:text-gray-700 transition-colors cursor-pointer';
-                if (subtitle) subtitle.innerText = 'Silakan login menggunakan Email atau Username';
+        async function fetchGAS(action, payload = {}) {
+            if (!isSupabaseConfigured()) {
+                return { status: 'error', message: 'Konfigurasi SUPABASE_URL dan SUPABASE_KEY belum diisi di dalam file index.html!' };
+            }
+            try {
+                const sb = getSupabaseClient();
+
+                if (action === 'login') {
+                    const uInput = String(payload.username || '').trim();
+                    const pInput = String(payload.password || '').trim();
+                    
+                    // 1. Cek langsung di tabel users (mendukung username maupun email yang disimpan di manajemen user)
+                    const { data: tableUsers, error: tableErr } = await sb.from('users').select('*').eq('username', uInput).eq('password', pInput);
+                    if (!tableErr && tableUsers && tableUsers.length > 0) {
+                        return { status: 'success', data: { ...tableUsers[0], role: 'admin' } };
+                    }
+
+                    // 2. Cek ke Supabase Auth jika formatnya email
+                    if (uInput.includes('@')) {
+                        const { data: authData, error: authErr } = await sb.auth.signInWithPassword({ email: uInput, password: pInput });
+                        if (authErr) return { status: 'error', message: 'Email atau password salah!' };
+                        return { status: 'success', data: { id_user: authData.user.id, username: authData.user.email, role: 'admin' } };
+                    }
+                    return { status: 'error', message: 'Username atau Password salah!' };
+                }
+
+                if (action === 'getData') {
+                    const [resMaster, resTrx, resUsers, resCeklis] = await Promise.all([
+                        sb.from('master_barang').select('*').order('nama_barang', { ascending: true }),
+                        sb.from('transaksi').select('*').order('id', { ascending: false }),
+                        sb.from('users').select('*').order('username', { ascending: true }),
+                        sb.from('ceklis_gudang').select('*').order('tanggal', { ascending: false })
+                    ]);
+                    if (resMaster.error) throw resMaster.error;
+                    if (resTrx.error) throw resTrx.error;
+                    return {
+                        status: 'success',
+                        data: {
+                            master: resMaster.data || [],
+                            transaksi: resTrx.data || [],
+                            users: resUsers.data || [],
+                            ceklis: resCeklis.data || []
+                        }
+                    };
+                }
+
+                if (action === 'saveBarang') {
+                    const { error } = await sb.from('master_barang').upsert({
+                        id_barang: payload.id_barang,
+                        nama_barang: payload.nama_barang,
+                        kategori: payload.kategori || 'umum',
+                        satuan: payload.satuan || 'PCS',
+                        stok_utama: parseInt(payload.stok_utama) || 0,
+                        stok_cadangan: parseInt(payload.stok_cadangan) || 0,
+                        batas_rop: parseInt(payload.batas_rop) || 0
+                    });
+                    if (error) throw error;
+                    return { status: 'success' };
+                }
+
+                if (action === 'importBarang') {
+                    const { error } = await sb.from('master_barang').upsert(payload);
+                    if (error) throw error;
+                    return { status: 'success' };
+                }
+
+                if (action === 'deleteBarang') {
+                    const { error } = await sb.from('master_barang').delete().eq('id_barang', payload.id);
+                    if (error) throw error;
+                    return { status: 'success' };
+                }
+
+                if (action === 'saveTransaksiBulk') {
+                    const rows = payload.map(item => ({
+                        tanggal: item.tanggal,
+                        waktu: item.waktu,
+                        jenis: item.jenis,
+                        id_barang: item.id_barang,
+                        nama_barang: item.nama_barang,
+                        qty: parseInt(item.qty) || 0,
+                        petugas: item.petugas,
+                        keterangan: item.keterangan || '',
+                        foto: item.foto || null
+                    }));
+                    const { error: trxErr } = await sb.from('transaksi').insert(rows);
+                    if (trxErr) throw trxErr;
+
+                    for (const item of payload) {
+                        const { data: currItem } = await sb.from('master_barang').select('stok_utama, stok_cadangan').eq('id_barang', item.id_barang).single();
+                        if (currItem) {
+                            let u = parseInt(currItem.stok_utama) || 0;
+                            let c = parseInt(currItem.stok_cadangan) || 0;
+                            const q = parseInt(item.qty) || 0;
+                            const isCadangan = (item.gudang === 'Gudang Cadangan') || String(item.keterangan || '').includes('[Gudang Cadangan]');
+                            if (item.jenis === 'Masuk') {
+                                if (isCadangan) c += q; else u += q;
+                            } else if (item.jenis === 'Keluar' || item.jenis === 'Waste') {
+                                if (isCadangan) c = Math.max(0, c - q); else u = Math.max(0, u - q);
+                            }
+                            await sb.from('master_barang').update({ stok_utama: u, stok_cadangan: c }).eq('id_barang', item.id_barang);
+                        }
+                    }
+                    return { status: 'success' };
+                }
+
+                if (action === 'saveTransferBulk') {
+                    const { items, id_barang, qty, dari, tujuan } = payload;
+                    const { error: trxErr } = await sb.from('transaksi').insert(items);
+                    if (trxErr) throw trxErr;
+
+                    const { data: currItem } = await sb.from('master_barang').select('stok_utama, stok_cadangan').eq('id_barang', id_barang).single();
+                    if (currItem) {
+                        let u = parseInt(currItem.stok_utama) || 0;
+                        let c = parseInt(currItem.stok_cadangan) || 0;
+                        const q = parseInt(qty) || 0;
+                        if (dari === 'Gudang Utama' && tujuan === 'Gudang Cadangan') {
+                            u = Math.max(0, u - q); c += q;
+                        } else if (dari === 'Gudang Cadangan' && tujuan === 'Gudang Utama') {
+                            c = Math.max(0, c - q); u += q;
+                        }
+                        await sb.from('master_barang').update({ stok_utama: u, stok_cadangan: c }).eq('id_barang', id_barang);
+                    }
+                    return { status: 'success' };
+                }
+
+                if (action === 'saveAdjustment') {
+                    const { data: currItem } = await sb.from('master_barang').select('stok_utama, stok_cadangan').eq('id_barang', payload.id_barang).single();
+                    let selisih = 0;
+                    if (currItem) {
+                        let u = parseInt(currItem.stok_utama) || 0;
+                        let c = parseInt(currItem.stok_cadangan) || 0;
+                        const baru = parseInt(payload.stok_baru) || 0;
+                        if (payload.gudang === 'Gudang Cadangan') { selisih = baru - c; c = baru; }
+                        else { selisih = baru - u; u = baru; }
+                        await sb.from('master_barang').update({ stok_utama: u, stok_cadangan: c }).eq('id_barang', payload.id_barang);
+                    }
+                    const { error: trxErr } = await sb.from('transaksi').insert([{
+                        tanggal: payload.tanggal,
+                        waktu: payload.waktu,
+                        jenis: 'Penyesuaian',
+                        id_barang: payload.id_barang,
+                        nama_barang: payload.nama_barang,
+                        qty: selisih,
+                        petugas: payload.petugas,
+                        keterangan: `${payload.keterangan} (Stok Baru: ${payload.stok_baru})`
+                    }]);
+                    if (trxErr) throw trxErr;
+                    return { status: 'success' };
+                }
+
+                if (action === 'saveCeklis') {
+                    const { error } = await sb.from('ceklis_gudang').upsert({
+                        id: payload.id,
+                        form_id: payload.formId,
+                        form_nama: payload.formNama,
+                        tanggal: payload.tanggal,
+                        waktu: payload.waktu,
+                        suhu: payload.suhu || '',
+                        ref: payload.ref || '',
+                        catatan: payload.catatan || '',
+                        petugas: payload.petugas,
+                        hasil: payload.hasil
+                    });
+                    if (error) throw error;
+                    return { status: 'success' };
+                }
+
+                if (action === 'saveUser') {
+                    const { error } = await sb.from('users').upsert({
+                        id_user: payload.id_user,
+                        username: payload.username,
+                        password: payload.password,
+                        role: payload.role || 'admin'
+                    });
+                    if (error) throw error;
+                    return { status: 'success' };
+                }
+
+                if (action === 'deleteUser') {
+                    const { error } = await sb.from('users').delete().eq('id_user', payload.id);
+                    if (error) throw error;
+                    return { status: 'success' };
+                }
+
+                return { status: 'error', message: 'Aksi tidak dikenal: ' + action };
+            } catch (e) {
+                return { status: 'error', message: e.message || 'Gagal terhubung ke Supabase.' };
             }
         }
 
-        async function handleRegister(e) {
+        async function handleLogin(e) {
             e.preventDefault();
-            const email = document.getElementById('regEmail').value.trim();
-            const password = document.getElementById('regPass').value;
-
-            showLoading(true, "Mendaftarkan Akun...");
-            const res = await fetchGAS('register', { email, password });
-            if (res.status === 'success') {
+            const u = document.getElementById('loginUser').value;
+            const p = document.getElementById('loginPass').value;
+            
+            showLoading(true, "Memverifikasi...");
+            const res = await fetchGAS('login', {username: u, password: p});
+            if(res.status === 'success') {
                 state.user = res.data;
                 await loadAppData();
                 initAppUI();
-                showMessage("Pendaftaran Berhasil", "Akun berhasil dibuat dan tersimpan di database!", "success");
             } else {
                 showLoading(false);
-                showMessage("Pendaftaran Gagal", res.message || "Gagal mendaftarkan akun.", "error");
+                showMessage("Login Gagal", res.message || 'Email/Username atau Password salah!', "error");
             }
         }
-// ... existing code ... -->
+
+        function getFuzzyVal(obj, possibleKeys, defaultVal = 0) {
+            for (let k of possibleKeys) {
+                if (obj[k] !== undefined && obj[k] !== null && obj[k] !== '') return parseInt(obj[k]);
+            }
+            return defaultVal;
+        }
+
+        function parseExcelDate(dRaw, defaultTgl) {
+            if (dRaw === undefined || dRaw === null || dRaw === "") return defaultTgl;
+            if (dRaw instanceof Date) {
+                if (isNaN(dRaw.getTime())) return defaultTgl;
+                return dRaw.getUTCFullYear() + "-" + String(dRaw.getUTCMonth() + 1).padStart(2, '0') + "-" + String(dRaw.getUTCDate()).padStart(2, '0');
+            }
+            if (typeof dRaw === 'number') {
+                let dateObj = new Date(Math.round((dRaw - 25569) * 86400 * 1000));
+                return dateObj.getUTCFullYear() + "-" + String(dateObj.getUTCMonth() + 1).padStart(2, '0') + "-" + String(dateObj.getUTCDate()).padStart(2, '0');
+            }
+            let strDate = String(dRaw).replace(/\./g, '-').trim();
+            let parts = strDate.split(/[-/]/);
+            if (parts.length === 3) {
+                if (parts[2].length === 4) return parts[2] + "-" + parts[1].padStart(2, '0') + "-" + parts[0].padStart(2, '0');
+                if (parts[0].length === 4) return parts[0] + "-" + parts[1].padStart(2, '0') + "-" + parts[2].padStart(2, '0');
+            }
+            let d = new Date(strDate);
+            if(!isNaN(d.getTime())) return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, '0') + "-" + String(d.getDate()).padStart(2, '0');
+            return strDate.substring(0, 10);
+        }
+
+        async function loadAppData() {
+            showLoading(true, "Sinkronisasi Data Supabase...");
+            const res = await fetchGAS('getData');
+            if(res.status === 'success') {
+                state.masterBarang = (res.data.master || []).map(b => ({
+                    id_barang: b.id_barang || b.ID_Barang || b['ID Barang'] || '',
+                    nama_barang: b.nama_barang || b.Nama_Barang || b['Nama Barang'] || '',
+                    kategori: b.kategori || b.Kategori || '',
+                    satuan: b.satuan || b.Satuan || '',
+                    stok_utama: getFuzzyVal(b, ['stok_utama', 'Stok_Utama', 'Stok Utama', 'utama'], 0),
+                    stok_cadangan: getFuzzyVal(b, ['stok_cadangan', 'Stok_Cadangan', 'Stok Cadangan', 'cadangan'], 0),
+                    batas_rop: getFuzzyVal(b, ['batas_rop', 'Batas_Rop', 'Batas ROP', 'rop'], 0)
+                }));
+                
+                state.transaksi = (res.data.transaksi || []).map(t => {
+                    let cleanDate = t.tanggal;
+                    if (t.tanggal) {
+                        let d = new Date(t.tanggal);
+                        if (!isNaN(d.getTime())) {
+                            cleanDate = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, '0') + "-" + String(d.getDate()).padStart(2, '0');
+                        } else {
+                            cleanDate = String(t.tanggal).substring(0, 10);
+                        }
+                    }
+                    
+                    let cleanTime = t.waktu;
+                    if (t.waktu && String(t.waktu).includes('T')) {
+                        let dt = new Date(t.waktu);
+                        if (!isNaN(dt.getTime())) cleanTime = String(dt.getHours()).padStart(2, '0') + ":" + String(dt.getMinutes()).padStart(2, '0');
+                    } else if (t.waktu) {
+                        cleanTime = String(t.waktu).substring(0, 5);
+                    }
+
+                    return {
+                        ...t,
+                        tanggal: cleanDate || '',
+                        waktu: cleanTime || '',
+                        keterangan: String(t.keterangan || '')
+                    };
+                });
+                
+                state.usersData = res.data.users || [];
+                if (res.data.ceklis) {
+                    state.ceklisRecords = res.data.ceklis.map(c => ({
+                        id: c.id,
+                        formId: c.form_id || c.formId,
+                        formNama: c.form_nama || c.formNama,
+                        tanggal: c.tanggal,
+                        waktu: c.waktu,
+                        suhu: c.suhu,
+                        ref: c.ref,
+                        catatan: c.catatan,
+                        petugas: c.petugas,
+                        hasil: c.hasil || []
+                    }));
+                }
+                if(res.data.gudang && res.data.gudang.length > 0) state.gudangList = res.data.gudang;
+            } else {
+                showMessage("Error Sinkronisasi", res.message || "Gagal mengambil data dari database.", "error");
+            }
+            showLoading(false);
+        }
+
+        function toggleMobileMenu() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('hidden');
+            if (!sidebar.classList.contains('hidden')) sidebar.classList.add('absolute', 'z-40', 'h-full');
+            else sidebar.classList.remove('absolute', 'z-40');
+        }
+
+        function handleLogout() {
+            showConfirm("Logout", "Apakah Anda yakin ingin keluar?", () => {
+                state.user = null;
+                state.masterBarang = [];
+                state.transaksi = [];
+                state.usersData = [];
+                state.currentView = 'dashboard';
+                state.cartTrx = [];
+                document.getElementById('loginScreen').classList.remove('hidden');
+                document.getElementById('sidebar').classList.add('hidden');
+                document.getElementById('mainContent').classList.add('hidden');
+                document.getElementById('mobileHeader').classList.add('hidden');
+                document.getElementById('loginForm').reset();
+            });
+        }
+
+        function initAppUI() {
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('sidebar').classList.remove('hidden');
+            document.getElementById('sidebar').classList.add('flex');
+            document.getElementById('mainContent').classList.remove('hidden');
+            if(window.innerWidth < 640) {
+                document.getElementById('mobileHeader').classList.remove('hidden');
+                document.getElementById('sidebar').classList.add('hidden');
+            }
+            
+            document.getElementById('displayUsername').innerText = state.user.username;
+            document.getElementById('displayRole').innerText = 'Full Access';
+
+            buildNavigation();
+            switchView('dashboard');
+        }
+
+        function buildNavigation() {
+            const nav = document.getElementById('navMenu');
+            let html = '';
+            const menus = [
+                { id: 'dashboard', icon: 'fa-chart-pie', text: 'Dashboard', access: ['admin', 'staff'] },
+                { id: 'master', icon: 'fa-database', text: 'Master Barang', access: ['admin', 'staff'] },
+                { id: 'trx_masuk', icon: 'fa-arrow-down', text: 'Barang Masuk', access: ['admin', 'staff'] },
+                { id: 'trx_keluar', icon: 'fa-arrow-up', text: 'Barang Keluar', access: ['admin', 'staff'] },
+                { id: 'transfer', icon: 'fa-exchange-alt', text: 'Transfer Antar Gudang', access: ['admin', 'staff'] },
+                { id: 'adjustment', icon: 'fa-sliders-h', text: 'Penyesuaian Stok', access: ['admin', 'staff'] },
+                { id: 'rop', icon: 'fa-exclamation-triangle', text: 'Monitoring ROP', access: ['admin', 'staff'] },
+                { id: 'report', icon: 'fa-file-alt', text: 'Report', access: ['admin', 'staff'] },
+                { id: 'users', icon: 'fa-users-cog', text: 'Manajemen User', access: ['admin', 'staff'] },
+                { id: 'waste', icon: 'fa-trash-alt', text: 'Waste', access: ['admin', 'staff'] },
+                { id: 'ceklis', icon: 'fa-clipboard-check', text: 'Ceklis Gudang', access: ['admin', 'staff'] }
+            ];
+
+            menus.forEach(m => {
+                html += `<a href="#" onclick="switchView('${m.id}')" id="nav-${m.id}" class="nav-btn block px-4 py-3 rounded text-sm font-medium text-gray-300 hover:bg-slate-800 hover:text-white transition-colors mb-1"><i class="fas ${m.icon} w-6"></i> ${m.text}</a>`;
+            });
+            nav.innerHTML = html;
+        }
+
+        function switchView(viewId) {
+            state.currentView = viewId;
+            state.cartTrx = []; 
+            document.querySelectorAll('.nav-btn').forEach(el => {
+                el.classList.remove('active-nav', 'text-white');
+                el.classList.add('text-gray-300');
+            });
+            const activeBtn = document.getElementById(`nav-${viewId}`);
+            if(activeBtn) {
+                activeBtn.classList.add('active-nav', 'text-white');
+                activeBtn.classList.remove('text-gray-300');
+            }
+
+            if(window.innerWidth < 640) document.getElementById('sidebar').classList.add('hidden');
+
+            const container = document.getElementById('viewContainer');
+            const titleEl = document.getElementById('headerTitle');
+            
+            if(viewId === 'dashboard') { titleEl.innerText = "Dashboard"; container.innerHTML = renderDashboard(); initDashboardChart(); }
+            else if(viewId === 'master') { titleEl.innerText = "Master Data Barang"; container.innerHTML = renderMasterBarang(); }
+            else if(viewId === 'trx_masuk') { titleEl.innerText = "Input Barang Masuk"; container.innerHTML = renderTransaksi('Masuk'); }
+            else if(viewId === 'trx_keluar') { titleEl.innerText = "Input Barang Keluar"; container.innerHTML = renderTransaksi('Keluar'); }
+            else if(viewId === 'transfer') { titleEl.innerText = "Transfer Stok Antar Gudang"; container.innerHTML = renderTransferGudang(); }
+            else if(viewId === 'adjustment') { titleEl.innerText = "Penyesuaian Stok"; container.innerHTML = renderAdjustment(); }
+            else if(viewId === 'rop') { titleEl.innerText = "Monitoring ROP"; container.innerHTML = renderROP(); filterROP(); }
+            else if(viewId === 'report') { titleEl.innerText = "Laporan & Kartu Stok"; container.innerHTML = renderReport(); filterReport(); }
+            else if(viewId === 'users') { titleEl.innerText = "Manajemen User"; container.innerHTML = renderUsers(); }
+            else if(viewId === 'waste') { titleEl.innerText = "Barang Waste & Kerusakan"; container.innerHTML = renderWaste(); }
+            else if(viewId === 'ceklis') { titleEl.innerText = "Ceklis Operasional Gudang"; container.innerHTML = renderCeklisGudang(); onCeklisFormChange(); }
+        }
+
+        function renderDashboard() {
+            const totalBrg = state.masterBarang.length;
+            const ropAlerts = state.masterBarang.filter(b => (parseInt(b.stok_utama) + parseInt(b.stok_cadangan)) <= parseInt(b.batas_rop)).length;
+            const tIn = state.transaksi.filter(t => t.jenis.includes('Masuk') && t.jenis !== 'Transfer Masuk').reduce((sum, t) => sum + parseInt(t.qty), 0);
+            const tOut = state.transaksi.filter(t => t.jenis.includes('Keluar') && t.jenis !== 'Transfer Keluar').reduce((sum, t) => sum + parseInt(t.qty), 0);
+
+            return `
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-xl"><i class="fas fa-boxes"></i></div>
+                        <div><p class="text-sm text-gray-500">Total Item</p><h3 class="text-xl font-bold">${totalBrg}</h3></div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-xl"><i class="fas fa-arrow-down"></i></div>
+                        <div><p class="text-sm text-gray-500">Total Masuk (Qty)</p><h3 class="text-xl font-bold">${tIn}</h3></div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center text-xl"><i class="fas fa-arrow-up"></i></div>
+                        <div><p class="text-sm text-gray-500">Total Keluar (Qty)</p><h3 class="text-xl font-bold">${tOut}</h3></div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center text-xl"><i class="fas fa-exclamation-triangle"></i></div>
+                        <div><p class="text-sm text-gray-500">Peringatan ROP</p><h3 class="text-xl font-bold text-red-600">${ropAlerts}</h3></div>
+                    </div>
+                </div>
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                    <h3 class="font-semibold text-gray-800 mb-4">Chart Analisis Pergerakan Barang Keluar</h3>
+                    <div class="relative h-64 w-full"><canvas id="dashboardChart"></canvas></div>
+                </div>
+            `;
+        }
+
+        function initDashboardChart() {
+            const ctx = document.getElementById('dashboardChart');
+            if(!ctx) return;
+            if(state.chartInstance) state.chartInstance.destroy();
+
+            let freqMap = {};
+            state.masterBarang.forEach(b => freqMap[b.nama_barang] = 0);
+            state.transaksi.forEach(t => {
+                if(t.jenis === 'Keluar' || t.jenis === 'Barang Keluar') {
+                    if(freqMap[t.nama_barang] !== undefined) {
+                        freqMap[t.nama_barang] += parseInt(t.qty);
+                    }
+                }
+            });
+
+            let sorted = Object.keys(freqMap).map(k => ({nama: k, val: freqMap[k]})).sort((a,b) => b.val - a.val);
+            let labels = sorted.slice(0, 10).map(x => x.nama);
+            let data = sorted.slice(0, 10).map(x => x.val);
+
+            state.chartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{ label: 'Qty Keluar', data: data, backgroundColor: 'rgba(59, 130, 246, 0.6)', borderColor: 'rgba(59, 130, 246, 1)', borderWidth: 1, borderRadius: 4 }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
+            });
+        }
+
+        function buildMasterRowsHtml(list) {
+            if (!list || list.length === 0) {
+                return '<tr><td colspan="8" class="p-4 text-center text-gray-500">Data barang tidak ditemukan</td></tr>';
+            }
+            return list.map((b) => {
+                let sUtama = parseInt(b.stok_utama) || 0;
+                let sCadangan = parseInt(b.stok_cadangan) || 0;
+                return `<tr class="border-b hover:bg-gray-50">
+                    <td class="p-3 text-sm">${b.id_barang}</td>
+                    <td class="p-3 text-sm font-medium truncate max-w-[200px]" title="${b.nama_barang}">${b.nama_barang}</td>
+                    <td class="p-3 text-sm capitalize">${b.kategori}</td>
+                    <td class="p-3 text-sm">${b.satuan || '-'}</td>
+                    <td class="p-3 text-sm font-bold text-blue-600 bg-blue-50/50">${sUtama}</td>
+                    <td class="p-3 text-sm font-bold text-amber-600 bg-amber-50/50">${sCadangan}</td>
+                    <td class="p-3 text-sm text-red-500">${b.batas_rop}</td>
+                    <td class="p-3 text-sm">
+                        <button onclick="lihatDetailBarang('${b.id_barang}')" class="text-green-500 hover:text-green-700 mr-2" title="Lihat Kartu"><i class="fas fa-eye"></i></button>
+                        <button onclick="editBarang('${b.id_barang}')" class="text-blue-500 hover:text-blue-700 mr-2" title="Edit"><i class="fas fa-edit"></i></button>
+                        <button onclick="deleteBarang('${b.id_barang}')" class="text-red-500 hover:text-red-700" title="Hapus"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>`;
+            }).join('');
+        }
+
+        function filterMasterBarang(term) {
+            const tbody = document.getElementById('masterBarangBody');
+            if (!tbody) return;
+            const q = String(term || '').toLowerCase().trim();
+            const filtered = q ? state.masterBarang.filter(b =>
+                String(b.id_barang).toLowerCase().includes(q) ||
+                String(b.nama_barang).toLowerCase().includes(q) ||
+                String(b.kategori).toLowerCase().includes(q)
+            ) : state.masterBarang;
+            tbody.innerHTML = buildMasterRowsHtml(filtered);
+        }
+
+        function renderMasterBarang() {
+            const tr = buildMasterRowsHtml(state.masterBarang);
+
+            return `
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden flex flex-col h-full">
+                    <div class="p-4 border-b flex flex-col md:flex-row justify-between items-center bg-gray-50 gap-3">
+                        <h3 class="font-semibold text-gray-700 w-full md:w-auto">Master Data Barang (Gudang Utama & Cadangan)</h3>
+                        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full md:w-auto">
+                            <button onclick="downloadTemplateExcel()" class="bg-green-600 hover:bg-green-700 text-white px-3 py-2 rounded text-sm shadow-sm transition-colors whitespace-nowrap"><i class="fas fa-file-excel mr-1"></i> Template</button>
+                            <label class="bg-amber-600 hover:bg-amber-700 text-white px-3 py-2 rounded text-sm shadow-sm transition-colors cursor-pointer whitespace-nowrap"><i class="fas fa-upload mr-1"></i> Upload<input type="file" accept=".xlsx, .xls" class="hidden" onchange="handleExcelUpload(event)"></label>
+                            <button onclick="openFormBarang()" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded text-sm shadow-sm transition-colors whitespace-nowrap"><i class="fas fa-plus mr-1"></i> Tambah</button>
+                            <div class="relative flex-1 sm:w-56">
+                                <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+                                <input type="text" id="searchMasterBarang" oninput="filterMasterBarang(this.value)" placeholder="Cari ID, nama, kategori..." class="w-full pl-8 pr-3 py-2 border border-gray-300 rounded text-sm bg-white focus:outline-none focus:border-blue-500">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex-1 overflow-auto">
+                        <table class="w-full text-left whitespace-nowrap">
+                            <thead class="bg-gray-100 text-gray-600 sticky top-0 shadow-sm">
+                                <tr>
+                                    <th class="p-3 font-semibold text-sm">ID</th>
+                                    <th class="p-3 font-semibold text-sm">Nama Barang</th>
+                                    <th class="p-3 font-semibold text-sm">Kategori</th>
+                                    <th class="p-3 font-semibold text-sm">Satuan</th>
+                                    <th class="p-3 font-semibold text-sm bg-blue-50 text-blue-800">Gudang Utama</th>
+                                    <th class="p-3 font-semibold text-sm bg-amber-50 text-amber-800">Gudang Cadangan</th>
+                                    <th class="p-3 font-semibold text-sm">Batas ROP</th>
+                                    <th class="p-3 font-semibold text-sm">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="masterBarangBody">${tr}</tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="modalMaster" class="fixed inset-0 bg-black/50 hidden z-50 flex items-center justify-center">
+                    <div class="bg-white rounded-xl shadow-lg w-full max-w-md m-4 overflow-hidden modal-animate">
+                        <div class="p-4 border-b bg-gray-50 flex justify-between items-center">
+                            <h3 class="font-bold text-gray-800" id="modalTitle">Tambah Barang</h3>
+                            <button onclick="closeModal('modalMaster')" class="text-gray-500 hover:text-red-500"><i class="fas fa-times"></i></button>
+                        </div>
+                        <form id="formMaster" onsubmit="saveBarang(event)" class="p-4">
+                            <div class="mb-3">
+                                <label class="block text-xs font-bold text-gray-700 mb-1">ID Barang / SKU</label>
+                                <input type="text" id="formIdBarang" class="w-full px-3 py-2 border rounded focus:outline-none focus:border-blue-500 text-sm font-semibold uppercase" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Nama Barang</label>
+                                <input type="text" id="formNama" class="w-full px-3 py-2 border rounded focus:outline-none focus:border-blue-500 text-sm" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Kategori</label>
+                                <input type="text" id="formKategori" list="listKategori" class="w-full px-3 py-2 border rounded focus:outline-none text-sm capitalize" required>
+                                <datalist id="listKategori"></datalist>
+                            </div>
+                            <div class="mb-3">
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Satuan</label>
+                                <select id="formSatuan" class="w-full px-3 py-2 border rounded focus:outline-none text-sm" required>
+                                    ${SATUAN_LIST.map(s => `<option value="${s}">${s}</option>`).join('')}
+                                </select>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 mb-3">
+                                <div><label class="block text-[11px] font-bold text-gray-700 mb-1">Stok Utama</label><input type="number" id="formStokUtama" class="w-full px-2 py-2 border rounded text-sm" value="0" required></div>
+                                <div><label class="block text-[11px] font-bold text-gray-700 mb-1">Stok Cadangan</label><input type="number" id="formStokCadangan" class="w-full px-2 py-2 border rounded text-sm" value="0" required></div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Batas ROP</label>
+                                <input type="number" id="formRop" class="w-full px-3 py-2 border rounded text-sm" required>
+                            </div>
+                            <div class="mt-6 flex justify-end gap-2">
+                                <button type="button" onclick="closeModal('modalMaster')" class="px-4 py-2 border rounded text-gray-600 text-sm hover:bg-gray-50">Batal</button>
+                                <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded text-sm hover:bg-blue-700">Simpan</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="modalDetail" class="fixed inset-0 bg-black/50 hidden z-50 flex items-center justify-center p-4">
+                    <div class="bg-white rounded-xl shadow-lg w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh] modal-animate">
+                        <div class="p-4 border-b bg-gray-50 flex justify-between items-center">
+                            <h3 class="font-bold text-gray-800"><i class="fas fa-id-card mr-2 text-blue-600"></i>Info Barang: <span id="detNama" class="text-blue-600"></span></h3>
+                            <button onclick="closeModal('modalDetail')" class="text-gray-500 hover:text-red-500"><i class="fas fa-times text-xl"></i></button>
+                        </div>
+                        <div class="p-4 overflow-y-auto flex-1">
+                            <div class="grid grid-cols-4 gap-2 mb-4 text-sm bg-blue-50 p-3 rounded border border-blue-100">
+                                <div><span class="text-gray-500 block text-xs">ID Barang</span><span class="font-bold text-gray-800" id="detId"></span></div>
+                                <div><span class="text-gray-500 block text-xs">Kategori</span><span class="font-bold text-gray-800 capitalize" id="detKategori"></span></div>
+                                <div><span class="text-gray-500 block text-xs">Satuan</span><span class="font-bold text-gray-800" id="detSatuan"></span></div>
+                                <div><span class="text-gray-500 block text-xs">Total Stok</span><span class="font-bold text-blue-600" id="detTotalStok"></span></div>
+                            </div>
+                            <h4 class="font-bold text-gray-700 text-sm mb-2">Riwayat Transaksi Cepat</h4>
+                            <div class="border rounded overflow-hidden">
+                                <table class="w-full text-left whitespace-nowrap">
+                                    <thead class="bg-gray-100 text-gray-600"><tr><th class="p-2 font-semibold text-xs">Tanggal</th><th class="p-2 font-semibold text-xs">Jenis</th><th class="p-2 font-semibold text-xs text-center">Qty</th><th class="p-2 font-semibold text-xs">Keterangan</th></tr></thead>
+                                    <tbody id="detTrxBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openFormBarang(b = null) {
+            document.getElementById('modalTitle').innerText = b ? 'Edit Barang' : 'Tambah Barang';
+            const idInput = document.getElementById('formIdBarang');
+            idInput.value = b ? b.id_barang : ''; idInput.readOnly = !!b;
+            if(b) idInput.classList.add('bg-gray-100', 'text-gray-500'); else idInput.classList.remove('bg-gray-100', 'text-gray-500');
+
+            document.getElementById('formNama').value = b ? b.nama_barang : '';
+            const datalist = document.getElementById('listKategori');
+            datalist.innerHTML = [...new Set([...KATEGORI_LIST, ...state.masterBarang.map(x => x.kategori)])].filter(Boolean).map(k => `<option value="${k}">`).join('');
+            
+            document.getElementById('formKategori').value = b ? b.kategori : '';
+            document.getElementById('formSatuan').value = b ? (b.satuan || SATUAN_LIST[0]) : SATUAN_LIST[0];
+            document.getElementById('formStokUtama').value = b ? parseInt(b.stok_utama) : 0;
+            document.getElementById('formStokCadangan').value = b ? parseInt(b.stok_cadangan) : 0;
+            document.getElementById('formRop').value = b ? b.batas_rop : 0;
+            document.getElementById('modalMaster').classList.remove('hidden');
+        }
+
+        function editBarang(id) {
+            const b = state.masterBarang.find(x => x.id_barang === id);
+            if(b) openFormBarang(b);
+        }
+
+        function deleteBarang(id) {
+            showConfirm("Hapus Data", "Yakin ingin menghapus barang ini secara permanen?", async () => {
+                showLoading(true, "Menghapus...");
+                const res = await fetchGAS('deleteBarang', {id});
+                if(res.status === 'success') { await loadAppData(); showMessage("Sukses", "Barang berhasil dihapus.", "success"); }
+                else { showMessage("Gagal", res.message || "Terjadi kesalahan saat menghapus data.", "error"); }
+                showLoading(false);
+                switchView('master');
+            });
+        }
+
+        async function saveBarang(e) {
+            e.preventDefault();
+            const id = document.getElementById('formIdBarang').value.trim();
+            const bExisting = state.masterBarang.find(x => x.id_barang === id);
+            const isEdit = document.getElementById('modalTitle').innerText === 'Edit Barang';
+
+            if (!isEdit && bExisting) { showMessage("Peringatan", "ID Barang / SKU sudah digunakan!", "error"); return; }
+            
+            const data = {
+                id_barang: id,
+                nama_barang: document.getElementById('formNama').value,
+                kategori: document.getElementById('formKategori').value,
+                satuan: document.getElementById('formSatuan').value,
+                stok_utama: document.getElementById('formStokUtama').value,
+                stok_cadangan: document.getElementById('formStokCadangan').value,
+                batas_rop: document.getElementById('formRop').value
+            };
+
+            closeModal('modalMaster');
+            showLoading(true, "Menyimpan...");
+            const res = await fetchGAS('saveBarang', data);
+            if(res.status === 'success') { await loadAppData(); showMessage("Sukses", "Data barang berhasil disimpan.", "success"); }
+            else { showMessage("Gagal", res.message || "Terjadi kesalahan sistem.", "error"); }
+            showLoading(false);
+            switchView('master');
+        }
+
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+        function lihatDetailBarang(id) {
+            const b = state.masterBarang.find(x => x.id_barang === id);
+            if(!b) return;
+
+            let trHtml = '';
+            const itemTrx = state.transaksi.filter(t => t.id_barang === id).sort((a,b) => (b.tanggal+b.waktu).localeCompare(a.tanggal+a.waktu)).slice(0, 15);
+            itemTrx.forEach(t => {
+                let color = t.jenis.includes('Masuk') ? 'text-green-600' : (t.jenis.includes('Keluar') ? 'text-red-600' : 'text-blue-600');
+                trHtml += `<tr class="border-b text-sm"><td class="p-2">${t.tanggal} ${t.waktu}</td><td class="p-2 font-bold ${color}">${t.jenis}</td><td class="p-2 font-bold text-center ${color}">${t.qty}</td><td class="p-2 text-xs truncate max-w-[150px]">${t.keterangan || '-'}</td></tr>`;
+            });
+
+            document.getElementById('detNama').innerText = b.nama_barang;
+            document.getElementById('detId').innerText = b.id_barang;
+            document.getElementById('detKategori').innerText = b.kategori;
+            document.getElementById('detSatuan').innerText = b.satuan || '-';
+            document.getElementById('detTotalStok').innerText = parseInt(b.stok_utama) + parseInt(b.stok_cadangan);
+            document.getElementById('detTrxBody').innerHTML = trHtml || '<tr><td colspan="4" class="p-4 text-center text-gray-500">Belum ada transaksi</td></tr>';
+            document.getElementById('modalDetail').classList.remove('hidden');
+        }
+
+        function downloadTemplateExcel() {
+            const ws = XLSX.utils.json_to_sheet([{ "ID Barang": "SKU-001", "Nama Barang": "Kertas A4", "Kategori": "atk", "Satuan": "PACK", "Stok Utama": 100, "Stok Cadangan": 50, "Batas ROP": 20 }]);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "Template_Master_Barang");
+            XLSX.writeFile(wb, "Template_Upload_Barang.xlsx");
+        }
+
+        async function handleExcelUpload(e) {
+            const file = e.target.files[0];
+            if(!file) return;
+            const reader = new FileReader();
+            reader.onload = async function(evt) {
+                try {
+                    const data = new Uint8Array(evt.target.result);
+                    const workbook = XLSX.read(data, {type: 'array'});
+                    const rawData = XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]]);
+                    if(rawData.length === 0) { showMessage("Gagal", "File Excel kosong!", "error"); return; }
+
+                    const mappedData = rawData.map(row => {
+                        const r = {}; for(let key in row) r[key.trim()] = row[key];
+                        return {
+                            id_barang: String(r['ID Barang'] || r['ID'] || r['id_barang'] || '').trim(),
+                            nama_barang: String(r['Nama Barang'] || r['Nama'] || r['nama_barang'] || '').trim(),
+                            kategori: r['Kategori'] ? String(r['Kategori']).trim().toLowerCase() : 'umum',
+                            satuan: r['Satuan'] ? String(r['Satuan']).trim().toUpperCase() : 'PCS',
+                            stok_utama: parseInt(r['Stok Utama'] || 0),
+                            stok_cadangan: parseInt(r['Stok Cadangan'] || 0),
+                            batas_rop: parseInt(r['Batas ROP'] || 0)
+                        };
+                    }).filter(d => d.id_barang && d.nama_barang);
+
+                    showLoading(true, `Mengimpor ${mappedData.length} data...`);
+                    const res = await fetchGAS('importBarang', mappedData);
+                    if(res.status === 'success') { await loadAppData(); showMessage("Sukses", `Berhasil mengimpor ${mappedData.length} data.`, "success"); switchView('master'); } 
+                    else { showMessage("Gagal", res.message || "Gagal menyimpan ke server.", "error"); }
+                } catch (err) { showMessage("Error", "Gagal membaca format file Excel.", "error"); } 
+                finally { showLoading(false); e.target.value = null; }
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        function renderTransaksi(jenis) {
+            const tr = state.transaksi.filter(t => t.jenis === jenis).sort((a,b) => (b.tanggal+b.waktu).localeCompare(a.tanggal+a.waktu)).slice(0, 10);
+            let trHtml = '';
+            tr.forEach(t => {
+                let badgeColor = jenis === 'Masuk' ? 'text-green-600' : 'text-red-600';
+                trHtml += `<tr class="border-b text-sm hover:bg-gray-50"><td class="p-2">${t.tanggal}</td><td class="p-2">${t.waktu}</td><td class="p-2 font-bold text-blue-600">${t.keterangan.includes('Cadangan')?'Gudang Cadangan':'Gudang Utama'}</td><td class="p-2 truncate max-w-[150px]" title="${t.nama_barang}">${t.nama_barang}</td><td class="p-2 text-center font-bold ${badgeColor}">${jenis === 'Masuk'?'+':'-'}${t.qty}</td><td class="p-2 text-xs">${t.petugas}</td><td class="p-2 text-xs text-gray-500 truncate max-w-[120px]">${t.keterangan || '-'}</td></tr>`;
+            });
+
+            const todayDate = new Date().toISOString().split('T')[0];
+            const themeColor = jenis === 'Masuk' ? 'green' : 'orange';
+            const gudangOptions = state.gudangList.map(g => `<option value="${g}">${g}</option>`).join('');
+
+            return `
+                <div class="flex flex-col lg:flex-row gap-4 h-full">
+                    <div class="w-full lg:w-1/3 bg-white rounded-xl shadow-sm border border-gray-100 p-4 h-fit flex flex-col gap-4">
+                        <div class="flex justify-between items-center border-b pb-2">
+                            <h3 class="font-bold text-gray-800"><i class="fas fa-cart-plus mr-2"></i> Tambah ${jenis}</h3>
+                            <div class="flex gap-2">
+                                <button onclick="downloadTemplateTransaksi('${jenis}')" class="bg-green-600 hover:bg-green-700 text-white px-2 py-1 rounded text-xs shadow-sm"><i class="fas fa-file-excel mr-1"></i> Template</button>
+                                <label class="bg-orange-500 hover:bg-orange-600 text-white px-2 py-1 rounded text-xs shadow-sm cursor-pointer"><i class="fas fa-upload mr-1"></i> Upload<input type="file" accept=".xlsx, .xls" class="hidden" onchange="handleTransaksiExcelUpload(event, '${jenis}')"></label>
+                            </div>
+                        </div>
+                        <form onsubmit="addToCart(event, '${jenis}')">
+                            <div class="mb-3"><label class="block text-xs font-bold text-gray-700 mb-1">Tanggal</label><input type="date" id="trxTanggal" class="w-full px-3 py-2 border rounded text-sm" value="${todayDate}" required></div>
+                            <div class="mb-3"><label class="block text-xs font-bold text-gray-700 mb-1">Pilih Gudang</label><select id="trxGudang" class="w-full px-3 py-2 border rounded text-sm bg-white" required>${gudangOptions}</select></div>
+                            <div class="mb-3 relative"><label class="block text-xs font-bold text-gray-700 mb-1">Cari Nama Barang</label><input type="text" id="trxSearch" oninput="handleLiveSearch(this.value)" class="w-full px-3 py-2 border rounded text-sm" placeholder="Ketik nama barang..." autocomplete="off" required><div id="liveSearchResults" class="live-search-results hidden"></div><input type="hidden" id="trxIdBarang" required></div>
+                            <div class="mb-3 bg-blue-50 p-3 rounded border border-blue-100 hidden" id="trxItemInfo"><p class="text-xs text-gray-500">Utama: <span id="infoStokUtama" class="font-bold text-blue-600">0</span> | Cadangan: <span id="infoStokCadangan" class="font-bold text-amber-600">0</span></p></div>
+                            <div class="mb-4"><label class="block text-xs font-bold text-gray-700 mb-1">Quantity <span id="trxUnitLabel" class="text-blue-600 ml-1"></span></label><input type="number" id="trxQty" min="1" class="w-full px-3 py-2 border rounded text-sm font-bold text-center" required></div>
+                            <div class="mb-4"><label class="block text-xs font-bold text-gray-700 mb-1">Keterangan</label><textarea id="trxKeterangan" rows="2" class="w-full px-3 py-2 border rounded text-sm" placeholder="Keterangan..."></textarea></div>
+                            <button type="submit" class="w-full py-2 bg-blue-600 text-white rounded font-bold hover:bg-blue-700 shadow"><i class="fas fa-plus mr-1"></i> Masukkan ke Daftar</button>
+                        </form>
+                    </div>
+
+                    <div class="w-full lg:w-2/3 flex flex-col gap-4">
+                        <div class="bg-white rounded-xl shadow-sm border border-${themeColor}-200 overflow-hidden flex flex-col h-1/2">
+                            <div class="p-4 border-b bg-${themeColor}-50 flex justify-between items-center"><h3 class="font-semibold text-${themeColor}-800"><i class="fas fa-list-ol mr-2"></i>Keranjang Tunggu</h3><span id="cartCount" class="bg-${themeColor}-600 text-white text-xs px-2 py-1 rounded-full font-bold">0 Item</span></div>
+                            <div class="flex-1 overflow-auto p-2"><table class="w-full text-left whitespace-nowrap"><thead class="bg-gray-100 text-gray-600 sticky top-0"><tr><th class="p-2 font-semibold text-xs">Gudang</th><th class="p-2 font-semibold text-xs">Barang</th><th class="p-2 font-semibold text-xs text-center">Qty</th><th class="p-2 font-semibold text-xs">Keterangan</th><th class="p-2 font-semibold text-xs text-center">Aksi</th></tr></thead><tbody id="cartTableBody"><tr><td colspan="5" class="p-4 text-center text-sm text-gray-400">Keranjang masih kosong</td></tr></tbody></table></div>
+                            <div class="p-3 border-t bg-gray-50"><button id="btnSaveBulk" onclick="submitCartBulk('${jenis}')" class="w-full py-2 bg-green-600 text-white rounded font-bold hover:bg-green-700 shadow disabled:opacity-50" disabled><i class="fas fa-save mr-1"></i> SIMPAN TRANSAKSI</button></div>
+                        </div>
+
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden flex flex-col h-1/2">
+                            <div class="p-3 border-b bg-gray-50"><h3 class="font-semibold text-gray-700 text-sm">Riwayat Terakhir</h3></div>
+                            <div class="flex-1 overflow-auto p-2"><table class="w-full text-left whitespace-nowrap"><thead class="bg-gray-100 text-gray-600 sticky top-0"><tr><th class="p-2 font-semibold text-xs">Waktu</th><th class="p-2 font-semibold text-xs">Gudang</th><th class="p-2 font-semibold text-xs">Barang</th><th class="p-2 font-semibold text-xs text-center">Qty</th><th class="p-2 font-semibold text-xs">Petugas</th></tr></thead><tbody>${trHtml || '<tr><td colspan="5" class="p-4 text-center text-sm text-gray-500">Belum ada riwayat</td></tr>'}</tbody></table></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleLiveSearch(val) {
+            const resContainer = document.getElementById('liveSearchResults');
+            if(!val.trim()) { resContainer.classList.add('hidden'); return; }
+            const term = val.toLowerCase();
+            const matches = state.masterBarang.filter(b => b.nama_barang.toLowerCase().includes(term));
+            if(matches.length > 0) {
+                resContainer.innerHTML = matches.map(b => `<div class="live-search-item text-sm border-b" onclick="selectTrxItem('${b.id_barang}', '${b.nama_barang.replace(/'/g, "\\'")}', ${b.stok_utama}, ${b.stok_cadangan}, '${b.satuan || ''}')"><div class="font-semibold text-gray-800">${b.nama_barang}</div><div class="text-xs text-gray-500">Utama: <span class="font-bold text-blue-600">${b.stok_utama}</span> | Cadangan: <span class="font-bold text-amber-600">${b.stok_cadangan}</span> ${b.satuan || ''}</div></div>`).join('');
+                resContainer.classList.remove('hidden');
+            } else { resContainer.innerHTML = '<div class="p-2 text-xs text-gray-500 text-center">Barang tidak ditemukan</div>'; resContainer.classList.remove('hidden'); }
+        }
+
+        function selectTrxItem(id, nama, sUtama, sCadangan, satuan) {
+            document.getElementById('trxSearch').value = nama;
+            document.getElementById('trxIdBarang').value = id;
+            document.getElementById('liveSearchResults').classList.add('hidden');
+            document.getElementById('infoStokUtama').innerText = sUtama;
+            document.getElementById('infoStokCadangan').innerText = sCadangan;
+            document.getElementById('trxUnitLabel').innerText = satuan ? `(${satuan})` : '';
+            document.getElementById('trxItemInfo').classList.remove('hidden');
+        }
+
+        function addToCart(e, jenis) {
+            e.preventDefault();
+            const idBrg = document.getElementById('trxIdBarang').value;
+            const namaBrg = document.getElementById('trxSearch').value;
+            const gudang = document.getElementById('trxGudang').value;
+            const qty = parseInt(document.getElementById('trxQty').value);
+            const ket = document.getElementById('trxKeterangan').value;
+            if(!idBrg) { showMessage("Perhatian", "Pilih barang terlebih dahulu dari dropdown pencarian!", "error"); return; }
+
+            const now = new Date();
+            state.cartTrx.push({
+                tanggal: document.getElementById('trxTanggal').value,
+                waktu: now.toTimeString().split(' ')[0].substring(0,5),
+                jenis: jenis,
+                gudang: gudang,
+                id_barang: idBrg,
+                nama_barang: namaBrg,
+                qty: qty,
+                petugas: state.user.username,
+                keterangan: `[${gudang}] ${ket}`
+            });
+
+            document.getElementById('trxSearch').value = ''; document.getElementById('trxIdBarang').value = ''; document.getElementById('trxQty').value = '';
+            document.getElementById('trxItemInfo').classList.add('hidden'); renderCartUI();
+        }
+
+        function removeCartItem(idx) { state.cartTrx.splice(idx, 1); renderCartUI(); }
+
+        function renderCartUI() {
+            document.getElementById('cartCount').innerText = `${state.cartTrx.length} Item`;
+            const tbody = document.getElementById('cartTableBody');
+            const btnSave = document.getElementById('btnSaveBulk');
+            
+            if(state.cartTrx.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-sm text-gray-400">Keranjang masih kosong</td></tr>';
+                if(btnSave) btnSave.disabled = true; return;
+            }
+
+            if(btnSave) btnSave.disabled = false;
+            tbody.innerHTML = state.cartTrx.map((c, idx) => `<tr class="border-b text-sm bg-gray-50/50"><td class="p-2 font-bold text-blue-600">${c.gudang}</td><td class="p-2 font-medium">${c.nama_barang}</td><td class="p-2 text-center font-bold">${c.qty}</td><td class="p-2 text-xs text-gray-500">${c.keterangan || '-'}</td><td class="p-2 text-center"><button type="button" onclick="removeCartItem(${idx})" class="text-red-500 hover:text-red-700"><i class="fas fa-times"></i></button></td></tr>`).join('');
+        }
+
+        function submitCartBulk(jenis) {
+            if(state.cartTrx.length === 0) return;
+            showConfirm("Simpan Transaksi", `Apakah Anda yakin ingin memproses dan menyimpan ${state.cartTrx.length} transaksi ${jenis} ini ke database?`, async () => {
+                showLoading(true, "Menyimpan Transaksi...");
+                const res = await fetchGAS('saveTransaksiBulk', state.cartTrx);
+                if(res.status === 'success') { state.cartTrx = []; await loadAppData(); showMessage("Sukses", "Transaksi berhasil disimpan!", "success"); } 
+                else { showMessage("Gagal", res.message || "Transaksi gagal disimpan ke database.", "error"); }
+                showLoading(false); switchView(jenis === 'Masuk' ? 'trx_masuk' : 'trx_keluar');
+            });
+        }
+
+        function downloadTemplateTransaksi(jenis) {
+            const today = new Date().toISOString().split('T')[0];
+            const ws = XLSX.utils.json_to_sheet([{ "Tanggal": today, "Gudang": "Gudang Utama", "ID Barang": "SKU-001", "Quantity": 10, "Keterangan": `Distribusi ${jenis} (Massal)` }]);
+            const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, `Template_${jenis}`); XLSX.writeFile(wb, `Template_${jenis}.xlsx`);
+        }
+
+        function handleTransaksiExcelUpload(e, jenis) {
+            const file = e.target.files[0];
+            if(!file) return;
+            const reader = new FileReader();
+            reader.onload = async function(evt) {
+                try {
+                    const data = new Uint8Array(evt.target.result);
+                    const workbook = XLSX.read(data, {type: 'array', cellDates: true});
+                    const excelData = XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]]);
+                    if(excelData.length === 0) { showMessage("Gagal", "File Excel kosong!", "error"); return; }
+
+                    showLoading(true, `Memproses Masal ${jenis}...`);
+                    const now = new Date(); const tgl = now.toISOString().split('T')[0]; const wkt = now.toTimeString().split(' ')[0].substring(0,5);
+                    let payloadBulk = [];
+
+                    for(let rawRow of excelData) {
+                        const row = {}; for (let key in rawRow) row[key.trim()] = rawRow[key];
+                        const gudang = row['Gudang'] || 'Gudang Utama';
+                        const id = String(row['ID Barang'] || row['ID'] || '').trim();
+                        const qty = parseInt(row['Quantity'] || row['Qty'] || 0);
+                        const item = state.masterBarang.find(b => b.id_barang === id);
+                        
+                        let trxTanggal = parseExcelDate(row['Tanggal'], tgl);
+                        
+                        if(item && qty > 0) {
+                            payloadBulk.push({ tanggal: trxTanggal, waktu: wkt, jenis: jenis, gudang: gudang, id_barang: item.id_barang, nama_barang: item.nama_barang, qty: qty, petugas: state.user.username, keterangan: `[${gudang}] ${row['Keterangan'] || 'Upload Masal'}` });
+                        }
+                    }
+                    if (payloadBulk.length > 0) {
+                        const res = await fetchGAS('saveTransaksiBulk', payloadBulk);
+                        if(res.status === 'success') { await loadAppData(); showMessage("Sukses", `Memproses ${payloadBulk.length} transaksi massal berhasil.`, "success"); } 
+                        else { showMessage("Gagal", res.message || "Gagal menyimpan transaksi massal.", "error"); }
+                    } else { showMessage("Perhatian", "Tidak ada data valid yang cocok dengan Master Barang.", "info"); }
+                    switchView(jenis === 'Masuk' ? 'trx_masuk' : 'trx_keluar');
+                } catch(err) { showMessage("Gagal", "Gagal membaca format file Excel.", "error"); } finally { showLoading(false); e.target.value = null; }
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        function renderTransferGudang() {
+            const tr = state.transaksi.filter(t => t.jenis === 'Transfer Keluar' || t.jenis === 'Transfer Masuk').sort((a,b) => (b.tanggal+b.waktu).localeCompare(a.tanggal+a.waktu)).slice(0, 10);
+            let trHtml = '';
+            tr.forEach(t => {
+                let badgeColor = t.jenis === 'Transfer Masuk' ? 'text-green-600 bg-green-50' : 'text-purple-600 bg-purple-50';
+                trHtml += `<tr class="border-b text-sm hover:bg-gray-50"><td class="p-2">${t.tanggal} ${t.waktu}</td><td class="p-2"><span class="px-2 py-0.5 rounded text-xs font-bold ${badgeColor}">${t.jenis}</span></td><td class="p-2 font-medium truncate max-w-[150px]" title="${t.nama_barang}">${t.nama_barang}</td><td class="p-2 text-center font-bold">${t.qty}</td><td class="p-2 text-xs text-gray-600 truncate max-w-[120px]">${t.keterangan || '-'}</td><td class="p-2 text-xs text-gray-500">${t.petugas}</td></tr>`;
+            });
+
+            return `
+                <div class="flex flex-col lg:flex-row gap-4 h-full">
+                    <div class="w-full lg:w-1/3 bg-white rounded-xl shadow-sm border border-gray-100 p-4 h-fit flex flex-col gap-4">
+                        <div class="flex justify-between items-center border-b pb-2">
+                            <h3 class="font-bold text-gray-800"><i class="fas fa-exchange-alt mr-2 text-blue-600"></i> Transfer Gudang</h3>
+                            <div class="flex gap-1">
+                                <button onclick="downloadTemplateTransfer()" class="bg-green-600 hover:bg-green-700 text-white px-2 py-1 rounded text-xs shadow-sm" title="Download Template"><i class="fas fa-file-excel mr-1"></i></button>
+                                <label class="bg-orange-500 hover:bg-orange-600 text-white px-2 py-1 rounded text-xs shadow-sm cursor-pointer" title="Upload File"><i class="fas fa-upload mr-1"></i><input type="file" accept=".xlsx, .xls" class="hidden" onchange="handleTransferExcelUpload(event)"></label>
+                            </div>
+                        </div>
+                        <form onsubmit="submitTransferGudang(event)">
+                            <div class="mb-3"><label class="block text-xs font-bold text-gray-700 mb-1">Tanggal</label><input type="date" id="trfTanggal" class="w-full px-3 py-2 border rounded text-sm" value="${new Date().toISOString().split('T')[0]}" required></div>
+                            <div class="grid grid-cols-2 gap-2 mb-3">
+                                <div><label class="block text-xs font-bold text-gray-700 mb-1">Dari Gudang</label><select id="trfDari" class="w-full px-2 py-2 border rounded text-sm bg-white" required><option value="Gudang Utama">Gudang Utama</option><option value="Gudang Cadangan">Gudang Cadangan</option></select></div>
+                                <div><label class="block text-xs font-bold text-gray-700 mb-1">Ke Gudang Tujuan</label><select id="trfTujuan" class="w-full px-2 py-2 border rounded text-sm bg-white" required><option value="Gudang Cadangan">Gudang Cadangan</option><option value="Gudang Utama">Gudang Utama</option></select></div>
+                            </div>
+                            <div class="mb-3 relative"><label class="block text-xs font-bold text-gray-700 mb-1">Cari Nama Barang</label><input type="text" id="trfSearch" oninput="handleLiveSearchTrf(this.value)" class="w-full px-3 py-2 border rounded text-sm" placeholder="Ketik nama barang..." autocomplete="off" required><div id="trfSearchResults" class="live-search-results hidden"></div><input type="hidden" id="trfIdBarang" required></div>
+                            <div class="mb-3 bg-blue-50 p-3 rounded border border-blue-100 hidden" id="trfItemInfo"><p class="text-xs text-gray-500">Utama: <span id="trfStokUtama" class="font-bold text-blue-600">0</span> | Cadangan: <span id="trfStokCadangan" class="font-bold text-amber-600">0</span></p></div>
+                            <div class="mb-4"><label class="block text-xs font-bold text-gray-700 mb-1">Quantity Transfer <span id="trfUnitLabel" class="text-blue-600 ml-1"></span></label><input type="number" id="trfQty" min="1" class="w-full px-3 py-2 border rounded text-sm font-bold text-center" required></div>
+                            <div class="mb-4"><label class="block text-xs font-bold text-gray-700 mb-1">Catatan</label><textarea id="trfKeterangan" rows="2" class="w-full px-3 py-2 border rounded text-sm"></textarea></div>
+                            <button type="submit" class="w-full py-2 bg-blue-600 text-white rounded font-bold hover:bg-blue-700 shadow"><i class="fas fa-paper-plane mr-1"></i> Kirim Transfer Stok</button>
+                        </form>
+                    </div>
+                    <div class="w-full lg:w-2/3 bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden flex flex-col">
+                        <div class="p-4 border-b bg-gray-50"><h3 class="font-semibold text-gray-700">Riwayat Transfer Antar Gudang</h3></div>
+                        <div class="flex-1 overflow-auto p-2"><table class="w-full text-left whitespace-nowrap"><thead class="bg-gray-100 text-gray-600 sticky top-0"><tr><th class="p-2 font-semibold text-xs">Waktu</th><th class="p-2 font-semibold text-xs">Jenis</th><th class="p-2 font-semibold text-xs">Barang</th><th class="p-2 font-semibold text-xs text-center">Qty</th><th class="p-2 font-semibold text-xs">Keterangan</th><th class="p-2 font-semibold text-xs">Petugas</th></tr></thead><tbody>${trHtml || '<tr><td colspan="6" class="p-4 text-center text-sm text-gray-500">Belum ada riwayat transfer</td></tr>'}</tbody></table></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleLiveSearchTrf(val) {
+            const resContainer = document.getElementById('trfSearchResults');
+            if(!val.trim()) { resContainer.classList.add('hidden'); return; }
+            const term = val.toLowerCase();
+            const matches = state.masterBarang.filter(b => b.nama_barang.toLowerCase().includes(term));
+            if(matches.length > 0) {
+                resContainer.innerHTML = matches.map(b => `<div class="live-search-item text-sm border-b" onclick="selectTrfItem('${b.id_barang}', '${b.nama_barang.replace(/'/g, "\\'")}', ${b.stok_utama}, ${b.stok_cadangan}, '${b.satuan || ''}')"><div class="font-semibold text-gray-800">${b.nama_barang}</div><div class="text-xs text-gray-500">Utama: <span class="font-bold text-blue-600">${b.stok_utama}</span> | Cadangan: <span class="font-bold text-amber-600">${b.stok_cadangan}</span></div></div>`).join('');
+                resContainer.classList.remove('hidden');
+            } else { resContainer.innerHTML = '<div class="p-2 text-xs text-gray-500 text-center">Barang tidak ditemukan</div>'; resContainer.classList.remove('hidden'); }
+        }
+
+        function selectTrfItem(id, nama, sUtama, sCadangan, satuan) {
+            document.getElementById('trfSearch').value = nama;
+            document.getElementById('trfIdBarang').value = id;
+            document.getElementById('trfSearchResults').classList.add('hidden');
+            document.getElementById('trfStokUtama').innerText = sUtama;
+            document.getElementById('trfStokCadangan').innerText = sCadangan;
+            document.getElementById('trfItemInfo').classList.remove('hidden');
+        }
+
+        function submitTransferGudang(e) {
+            e.preventDefault();
+            const tgl = document.getElementById('trfTanggal').value;
+            const dari = document.getElementById('trfDari').value;
+            const tujuan = document.getElementById('trfTujuan').value;
+            if(dari === tujuan) { showMessage("Gagal", "Gudang asal dan gudang tujuan tidak boleh sama!", "error"); return; }
+
+            const idBrg = document.getElementById('trfIdBarang').value;
+            if(!idBrg) { showMessage("Gagal", "Pilih barang terlebih dahulu!", "error"); return; }
+
+            const payloadTransfer = {
+                items: [
+                    { tanggal: tgl, waktu: new Date().toTimeString().split(' ')[0].substring(0,5), jenis: 'Transfer Keluar', id_barang: idBrg, nama_barang: document.getElementById('trfSearch').value, qty: parseInt(document.getElementById('trfQty').value), petugas: state.user.username, keterangan: `Keluar dari [${dari}] ke [${tujuan}]. ${document.getElementById('trfKeterangan').value}` },
+                    { tanggal: tgl, waktu: new Date().toTimeString().split(' ')[0].substring(0,5), jenis: 'Transfer Masuk', id_barang: idBrg, nama_barang: document.getElementById('trfSearch').value, qty: parseInt(document.getElementById('trfQty').value), petugas: state.user.username, keterangan: `Masuk di [${tujuan}] dari [${dari}]. ${document.getElementById('trfKeterangan').value}` }
+                ],
+                id_barang: idBrg, qty: parseInt(document.getElementById('trfQty').value), dari: dari, tujuan: tujuan
+            };
+
+            showConfirm("Proses Transfer", "Lanjutkan transfer stok antar gudang ini?", async () => {
+                showLoading(true, "Memproses Transfer Stok...");
+                const res = await fetchGAS('saveTransferBulk', payloadTransfer);
+                if(res.status === 'success') { await loadAppData(); showMessage("Sukses", "Transfer stok berhasil diproses!", "success"); switchView('transfer'); } 
+                else { showMessage("Gagal", res.message || "Gagal melakukan transfer stok.", "error"); }
+                showLoading(false);
+            });
+        }
+
+        function downloadTemplateTransfer() {
+            const today = new Date().toISOString().split('T')[0];
+            const ws = XLSX.utils.json_to_sheet([{ "Tanggal": today, "Dari Gudang": "Gudang Utama", "Ke Gudang": "Gudang Cadangan", "ID Barang": "SKU-001", "Quantity": 5, "Keterangan": "Transfer massal" }]);
+            const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "Template_Transfer"); XLSX.writeFile(wb, "Template_Transfer.xlsx");
+        }
+
+        function handleTransferExcelUpload(e) {
+            const file = e.target.files[0];
+            if(!file) return;
+            const reader = new FileReader();
+            reader.onload = async function(evt) {
+                try {
+                    const data = new Uint8Array(evt.target.result);
+                    const workbook = XLSX.read(data, {type: 'array', cellDates: true});
+                    const excelData = XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]]);
+                    if(excelData.length === 0) { showMessage("Gagal", "File kosong!", "error"); return; }
+
+                    showLoading(true, "Memproses Transfer Masal...");
+                    let successCount = 0; const now = new Date(); const tgl = now.toISOString().split('T')[0]; const wkt = now.toTimeString().split(' ')[0].substring(0,5);
+
+                    for(let rawRow of excelData) {
+                        const row = {}; for (let key in rawRow) row[key.trim()] = rawRow[key];
+                        const dari = row['Dari Gudang'] || 'Gudang Utama'; const tujuan = row['Ke Gudang'] || 'Gudang Cadangan';
+                        const id = String(row['ID Barang'] || row['ID'] || '').trim(); const qty = parseInt(row['Quantity'] || row['Qty'] || 0);
+                        const item = state.masterBarang.find(b => b.id_barang === id);
+                        
+                        let trxTanggal = parseExcelDate(row['Tanggal'], tgl);
+
+                        if(dari !== tujuan && qty > 0 && item) {
+                            await fetchGAS('saveTransferBulk', {
+                                items: [
+                                    { tanggal: trxTanggal, waktu: wkt, jenis: 'Transfer Keluar', id_barang: item.id_barang, nama_barang: item.nama_barang, qty: qty, petugas: state.user.username, keterangan: `Keluar dari [${dari}] ke [${tujuan}].` },
+                                    { tanggal: trxTanggal, waktu: wkt, jenis: 'Transfer Masuk', id_barang: item.id_barang, nama_barang: item.nama_barang, qty: qty, petugas: state.user.username, keterangan: `Masuk di [${tujuan}] dari [${dari}].` }
+                                ], id_barang: item.id_barang, qty: qty, dari: dari, tujuan: tujuan
+                            });
+                            successCount++;
+                        }
+                    }
+                    await loadAppData(); showMessage("Sukses", `Memproses ${successCount} baris data transfer sukses.`, "success"); switchView('transfer');
+                } catch(err) { showMessage("Error", "Gagal membaca format file.", "error"); } finally { showLoading(false); e.target.value = null; }
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        function renderAdjustment() {
+            const tr = state.transaksi.filter(t => t.jenis === 'Penyesuaian').sort((a,b) => (b.tanggal+b.waktu).localeCompare(a.tanggal+a.waktu)).slice(0, 10);
+            let trHtml = '';
+            tr.forEach(t => { trHtml += `<tr class="border-b text-sm hover:bg-gray-50"><td class="p-2">${t.tanggal} ${t.waktu}</td><td class="p-2">${t.nama_barang}</td><td class="p-2 text-xs text-gray-500 max-w-[200px] truncate" title="${t.keterangan || '-'}">${t.keterangan || '-'}</td><td class="p-2">${t.petugas}</td></tr>`; });
+
+            return `
+                <div class="flex flex-col lg:flex-row gap-4 h-full">
+                    <div class="w-full lg:w-1/3 bg-white rounded-xl shadow-sm border border-gray-100 p-4 h-fit">
+                        <div class="flex justify-between items-center border-b pb-2 mb-4">
+                            <h3 class="font-bold text-gray-800"><i class="fas fa-sliders-h mr-2"></i> Penyesuaian Stok</h3>
+                            <div class="flex gap-1"><button onclick="downloadTemplateAdjustment()" class="bg-green-600 hover:bg-green-700 text-white px-2 py-1 rounded text-xs"><i class="fas fa-file-excel"></i></button><label class="bg-orange-500 hover:bg-orange-600 text-white px-2 py-1 rounded text-xs cursor-pointer"><i class="fas fa-upload"></i><input type="file" accept=".xlsx, .xls" class="hidden" onchange="handleAdjustmentExcelUpload(event)"></label></div>
+                        </div>
+                        <form onsubmit="submitAdjustment(event)">
+                            <div class="mb-3"><label class="block text-xs font-bold text-gray-700 mb-1">Tanggal</label><input type="date" id="adjTanggal" class="w-full px-3 py-2 border rounded text-sm" value="${new Date().toISOString().split('T')[0]}" required></div>
+                            <div class="mb-3"><label class="block text-xs font-bold text-gray-700 mb-1">Pilih Gudang</label><select id="adjGudang" class="w-full px-3 py-2 border rounded text-sm bg-white" required><option value="Gudang Utama">Gudang Utama</option><option value="Gudang Cadangan">Gudang Cadangan</option></select></div>
+                            <div class="mb-3 relative"><label class="block text-xs font-bold text-gray-700 mb-1">Cari Nama Barang</label><input type="text" id="adjSearch" oninput="handleLiveSearchAdj(this.value)" class="w-full px-3 py-2 border rounded text-sm" placeholder="Ketik nama barang..." autocomplete="off" required><div id="adjSearchResults" class="live-search-results hidden"></div><input type="hidden" id="adjIdBarang" required></div>
+                            <div class="mb-3 hidden" id="adjFormInputs"><label class="block text-xs font-bold text-gray-700 mb-1">Stok Fisik Baru (Opname)</label><input type="number" id="adjStokBaru" min="0" class="w-full px-3 py-2 border rounded text-sm font-bold text-blue-600" required></div>
+                            <div class="mb-4"><label class="block text-xs font-bold text-gray-700 mb-1">Keterangan / Alasan</label><textarea id="adjKeterangan" rows="2" class="w-full px-3 py-2 border rounded text-sm" required></textarea></div>
+                            <button type="submit" class="w-full py-2 bg-slate-800 text-white rounded font-bold hover:bg-slate-900 shadow">Simpan Penyesuaian</button>
+                        </form>
+                    </div>
+                    <div class="w-full lg:w-2/3 bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden flex flex-col">
+                        <div class="p-4 border-b bg-gray-50"><h3 class="font-semibold text-gray-700">Riwayat Penyesuaian</h3></div>
+                        <div class="flex-1 overflow-auto p-2"><table class="w-full text-left whitespace-nowrap"><thead class="bg-gray-100 text-gray-600 sticky top-0"><tr><th class="p-2 font-semibold text-xs">Waktu</th><th class="p-2 font-semibold text-xs">Nama Barang</th><th class="p-2 font-semibold text-xs">Detail Penyesuaian</th><th class="p-2 font-semibold text-xs">Petugas</th></tr></thead><tbody>${trHtml || '<tr><td colspan="4" class="p-4 text-center text-sm text-gray-500">Belum ada riwayat penyesuaian</td></tr>'}</tbody></table></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleLiveSearchAdj(val) {
+            const resContainer = document.getElementById('adjSearchResults');
+            if(!val.trim()) { resContainer.classList.add('hidden'); return; }
+            const term = val.toLowerCase();
+            const matches = state.masterBarang.filter(b => b.nama_barang.toLowerCase().includes(term));
+            if(matches.length > 0) {
+                resContainer.innerHTML = matches.map(b => `<div class="live-search-item text-sm border-b" onclick="selectAdjItem('${b.id_barang}', '${b.nama_barang.replace(/'/g, "\\'")}')"><div class="font-semibold text-gray-800">${b.nama_barang}</div><div class="text-xs text-gray-500">Gudang Utama: ${b.stok_utama} | Cadangan: ${b.stok_cadangan}</div></div>`).join('');
+                resContainer.classList.remove('hidden');
+            } else { resContainer.innerHTML = '<div class="p-2 text-xs text-gray-500 text-center">Barang tidak ditemukan</div>'; resContainer.classList.remove('hidden'); }
+        }
+
+        function selectAdjItem(id, nama) {
+            document.getElementById('adjSearch').value = nama; document.getElementById('adjIdBarang').value = id;
+            document.getElementById('adjSearchResults').classList.add('hidden'); document.getElementById('adjFormInputs').classList.remove('hidden');
+        }
+
+        function submitAdjustment(e) {
+            e.preventDefault();
+            const idBrg = document.getElementById('adjIdBarang').value;
+            if(!idBrg) { showMessage("Error", "Pilih barang terlebih dahulu!", "error"); return; }
+            const gudang = document.getElementById('adjGudang').value;
+            
+            showConfirm("Penyesuaian Stok", `Lanjutkan merubah stok fisik di ${gudang}?`, async () => {
+                showLoading(true, "Menyimpan Penyesuaian...");
+                const res = await fetchGAS('saveAdjustment', {
+                    tanggal: document.getElementById('adjTanggal').value,
+                    waktu: new Date().toTimeString().split(' ')[0].substring(0,5),
+                    gudang: gudang, id_barang: idBrg, nama_barang: document.getElementById('adjSearch').value,
+                    stok_baru: document.getElementById('adjStokBaru').value, petugas: state.user.username,
+                    keterangan: `[${gudang}] ${document.getElementById('adjKeterangan').value}`
+                });
+                if(res.status === 'success') { await loadAppData(); showMessage("Sukses", "Penyesuaian stok berhasil.", "success"); }
+                else { showMessage("Gagal", res.message || "Gagal menyimpan penyesuaian.", "error"); }
+                showLoading(false); switchView('adjustment');
+            });
+        }
+
+        function downloadTemplateAdjustment() {
+            const today = new Date().toISOString().split('T')[0];
+            const ws = XLSX.utils.json_to_sheet([{ "Tanggal": today, "Gudang": "Gudang Utama", "ID Barang": "SKU-001", "Stok Fisik Baru": 50, "Keterangan": "Opname" }]);
+            const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "Template_Adjustment"); XLSX.writeFile(wb, "Template_Adjustment.xlsx");
+        }
+
+        function handleAdjustmentExcelUpload(e) {
+            const file = e.target.files[0];
+            if(!file) return;
+            const reader = new FileReader();
+            reader.onload = async function(evt) {
+                try {
+                    const data = new Uint8Array(evt.target.result);
+                    const workbook = XLSX.read(data, {type: 'array', cellDates: true});
+                    const excelData = XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]]);
+                    if(excelData.length === 0) return;
+
+                    showLoading(true, "Memproses...");
+                    const now = new Date(); const tgl = now.toISOString().split('T')[0]; const wkt = now.toTimeString().split(' ')[0].substring(0,5);
+                    for(let rawRow of excelData) {
+                        const row = {}; for (let key in rawRow) row[key.trim()] = rawRow[key];
+                        const gudang = row['Gudang'] || 'Gudang Utama'; const id = String(row['ID Barang'] || row['ID'] || '').trim();
+                        const stokBaru = parseInt(row['Stok Fisik Baru'] || row['Stok Baru'] || -1);
+                        const item = state.masterBarang.find(b => b.id_barang === id);
+                        
+                        let trxTanggal = parseExcelDate(row['Tanggal'], tgl);
+
+                        if(stokBaru >= 0 && item) {
+                            await fetchGAS('saveAdjustment', { tanggal: trxTanggal, waktu: wkt, gudang: gudang, id_barang: item.id_barang, nama_barang: item.nama_barang, stok_baru: stokBaru, petugas: state.user.username, keterangan: `[${gudang}] ${row['Keterangan']||'Upload'}` });
+                        }
+                    }
+                    await loadAppData(); showMessage("Sukses", "Data Penyesuaian berhasil disinkronisasi.", "success"); switchView('adjustment');
+                } catch(err) { showMessage("Error", "Gagal.", "error"); } finally { showLoading(false); e.target.value = null; }
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        function renderROP() {
+            let uniqueCategories = [...new Set(state.masterBarang.map(b => b.kategori))].filter(Boolean);
+            return `
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden flex flex-col h-full">
+                    <div class="p-4 border-b bg-red-600 text-white flex flex-col sm:flex-row justify-between items-center gap-3">
+                        <h3 class="font-bold"><i class="fas fa-exclamation-triangle mr-2"></i> Peringatan ROP (Gudang Utama & Cadangan)</h3>
+                        <div class="flex items-center gap-2 w-full sm:w-auto">
+                            <input type="text" id="ropSearch" oninput="filterROP()" placeholder="Cari barang..." class="px-3 py-1.5 rounded text-sm text-gray-800 w-full sm:w-48">
+                            <select id="ropKategori" onchange="filterROP()" class="px-3 py-1.5 rounded text-sm text-gray-800"><option value="">Semua Kategori</option>${uniqueCategories.map(k => `<option value="${k}">${k}</option>`).join('')}</select>
+                            <button onclick="exportROPPDF()" class="bg-white text-red-600 px-3 py-1.5 rounded text-sm font-bold shadow-sm"><i class="fas fa-file-pdf"></i> PDF</button>
+                        </div>
+                    </div>
+                    <div class="flex-1 overflow-auto p-2">
+                        <table class="w-full text-left whitespace-nowrap" id="ropTable">
+                            <thead class="bg-gray-100 text-gray-600 sticky top-0"><tr><th class="p-3 font-semibold text-sm">ID</th><th class="p-3 font-semibold text-sm">Nama Barang</th><th class="p-3 font-semibold text-sm">Kategori</th><th class="p-3 font-semibold text-sm bg-blue-50">Utama</th><th class="p-3 font-semibold text-sm bg-amber-50">Cadangan</th><th class="p-3 font-semibold text-sm">Batas ROP</th><th class="p-3 font-semibold text-sm">Status</th></tr></thead>
+                            <tbody id="ropBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        function filterROP() {
+            const search = document.getElementById('ropSearch')?.value.toLowerCase() || '';
+            const kat = document.getElementById('ropKategori')?.value || '';
+            const tbody = document.getElementById('ropBody');
+            if(!tbody) return;
+
+            const ropList = state.masterBarang.filter(b => {
+                const total = parseInt(b.stok_utama) + parseInt(b.stok_cadangan);
+                const isRop = total <= parseInt(b.batas_rop);
+                const matchSearch = b.nama_barang.toLowerCase().includes(search) || b.id_barang.toLowerCase().includes(search);
+                const matchKat = !kat || b.kategori === kat;
+                return isRop && matchSearch && matchKat;
+            });
+
+            tbody.innerHTML = ropList.length ? ropList.map(b => `<tr class="border-b bg-red-50/50"><td class="p-3 text-sm">${b.id_barang}</td><td class="p-3 text-sm font-bold">${b.nama_barang}</td><td class="p-3 text-sm capitalize">${b.kategori}</td><td class="p-3 text-sm font-bold text-blue-700 bg-blue-50/30">${b.stok_utama}</td><td class="p-3 text-sm font-bold text-amber-700 bg-amber-50/30">${b.stok_cadangan}</td><td class="p-3 text-sm font-semibold">${b.batas_rop}</td><td class="p-3 text-sm"><span class="px-2 py-1 bg-red-100 text-red-700 rounded text-xs font-bold border border-red-200">Perlu Restock!</span></td></tr>`).join('') : '<tr><td colspan="7" class="p-8 text-center text-green-600 font-bold"><i class="fas fa-check-circle text-4xl mb-2 block"></i>Semua stok aman (Di atas batas ROP)</td></tr>';
+        }
+
+        function openPdfPreview(doc, filename, visualHtml = '') {
+            const blob = doc.output('blob');
+            const url = URL.createObjectURL(blob);
+            const dlBtn = document.getElementById('pdfDownloadBtn');
+            dlBtn.href = url;
+            dlBtn.download = filename;
+
+            const previewContainer = document.getElementById('pdfVisualPreview');
+            if (visualHtml) {
+                previewContainer.innerHTML = visualHtml;
+            } else {
+                previewContainer.innerHTML = `<iframe src="${url}#toolbar=0&navpanes=0" class="w-full h-[75vh] border-0"></iframe>`;
+            }
+            document.getElementById('pdfPreviewModal').classList.remove('hidden');
+        }
+
+        function closePdfPreview() {
+            document.getElementById('pdfPreviewModal').classList.add('hidden');
+            document.getElementById('pdfVisualPreview').innerHTML = '';
+        }
+
+        function exportROPPDF() {
+            const doc = new window.jspdf.jsPDF();
+            const tglStr = new Date().toISOString().split('T')[0];
+            doc.setFontSize(14);
+            doc.text("Monitoring ROP (Gudang Utama & Cadangan)", 14, 15);
+            doc.setFontSize(10);
+            doc.text(`Tanggal Cetak: ${tglStr}`, 14, 21);
+            doc.autoTable({ html: '#ropTable', startY: 26, theme: 'grid', headStyles: { fillColor: [220, 38, 38] }, styles: { fontSize: 8 } });
+
+            const tableHtml = document.getElementById('ropTable').outerHTML;
+            const visualHtml = `
+                <div class="mb-4 border-b pb-3">
+                    <h2 class="text-lg font-bold text-gray-900">Monitoring ROP (Gudang Utama & Cadangan)</h2>
+                    <p class="text-xs text-gray-600 mt-1">Tanggal Cetak: ${tglStr}</p>
+                </div>
+                <div class="overflow-x-auto text-xs">${tableHtml}</div>
+            `;
+            openPdfPreview(doc, `ROP_${tglStr}.pdf`, visualHtml);
+        }
+
+        let currentReportTab = 'rekap';
+        function renderReport() {
+            return `
+                <div class="flex flex-col h-full gap-4">
+                    <div class="flex flex-wrap gap-2">
+                        <button id="tabBtnRekap" onclick="switchReportTab('rekap')" class="px-4 py-2 bg-blue-600 text-white rounded shadow-sm text-sm font-bold"><i class="fas fa-boxes mr-1.5"></i>Kartu Rekap Stok</button>
+                        <button id="tabBtnWaste" onclick="switchReportTab('waste')" class="px-4 py-2 bg-white text-gray-600 border border-gray-300 rounded shadow-sm text-sm font-bold"><i class="fas fa-trash-alt mr-1.5 text-red-500"></i>Report Waste</button>
+                        <button id="tabBtnCeklis" onclick="switchReportTab('ceklis')" class="px-4 py-2 bg-white text-gray-600 border border-gray-300 rounded shadow-sm text-sm font-bold"><i class="fas fa-clipboard-check mr-1.5 text-teal-600"></i>Report Ceklis Gudang</button>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+                            <div id="filterNamaContainer" class="lg:col-span-2 relative">
+                                <label class="block text-xs font-bold mb-1">Cari Nama / ID Barang</label>
+                                <input type="text" id="filterNama" oninput="handleReportSearchInput(this.value)" onfocus="handleReportSearchInput(this.value)" placeholder="Ketik nama atau ID produk..." autocomplete="off" class="w-full px-3 py-2 border rounded text-sm">
+                                <div id="reportSearchDropdown" class="live-search-results hidden"></div>
+                            </div>
+                            <div id="filterCeklisFormContainer" class="lg:col-span-2 hidden">
+                                <label class="block text-xs font-bold mb-1">Jenis Form Ceklis</label>
+                                <select id="filterCeklisForm" onchange="filterReport()" class="w-full px-3 py-2 border rounded text-sm bg-white">
+                                    <option value="Semua">Semua Form Ceklis</option>
+                                    ${state.ceklisForms.map(f => `<option value="${f.id}">${f.nama}</option>`).join('')}
+                                </select>
+                            </div>
+                            <div id="filterBulanContainer" class="hidden">
+                                <label class="block text-xs font-bold mb-1">Filter Bulan (1 Bulan)</label>
+                                <input type="month" id="filterBulan" onchange="applyMonthFilter(this.value)" class="w-full px-3 py-2 border rounded text-sm">
+                            </div>
+                            <div id="filterGudangContainer">
+                                <label class="block text-xs font-bold mb-1">Lokasi Gudang</label>
+                                <select id="filterGudang" onchange="filterReport()" class="w-full px-3 py-2 border rounded text-sm bg-white">
+                                    <option value="Semua">Semua Gudang</option>
+                                    <option value="Gudang Utama">Gudang Utama</option>
+                                    <option value="Gudang Cadangan">Gudang Cadangan</option>
+                                </select>
+                            </div>
+                            <div><label class="block text-xs font-bold mb-1">Mulai Tanggal</label><input type="date" id="filterTglMulai" onchange="filterReport()" class="w-full px-3 py-2 border rounded text-sm"></div>
+                            <div><label class="block text-xs font-bold mb-1">Sampai Tanggal</label><input type="date" id="filterTglAkhir" onchange="filterReport()" class="w-full px-3 py-2 border rounded text-sm"></div>
+                        </div>
+                        <div class="flex justify-between items-center gap-2 mt-3 pt-3 border-t border-gray-100">
+                            <div id="reportSummaryBadge" class="text-xs font-semibold text-gray-600"></div>
+                            <div class="flex gap-2">
+                                <button onclick="exportExcel()" class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded text-sm font-semibold"><i class="fas fa-file-excel mr-1"></i> Excel</button>
+                                <button onclick="exportPDF()" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded text-sm font-semibold"><i class="fas fa-file-pdf mr-1"></i> PDF</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm border flex-1 overflow-hidden flex flex-col">
+                        <div class="flex-1 overflow-auto p-2">
+                            <table class="w-full text-left whitespace-nowrap" id="reportTableRekap">
+                                <thead class="bg-slate-800 text-white sticky top-0 shadow-sm">
+                                    <tr>
+                                        <th class="p-3 font-semibold text-sm">ID Brg</th>
+                                        <th class="p-3 font-semibold text-sm">Nama Barang</th>
+                                        <th class="p-3 font-semibold text-sm text-center bg-blue-700">Stok Awal Utama</th>
+                                        <th class="p-3 font-semibold text-sm text-center bg-amber-700">Stok Awal Cadangan</th>
+                                        <th class="p-3 font-semibold text-sm text-center bg-green-700">Masuk</th>
+                                        <th class="p-3 font-semibold text-sm text-center bg-red-700">Keluar</th>
+                                        <th class="p-3 font-semibold text-sm text-center bg-blue-800">Utama (Akhir)</th>
+                                        <th class="p-3 font-semibold text-sm text-center bg-amber-800">Cadangan (Akhir)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="rekapBody"></tbody>
+                            </table>
+                            <table class="w-full text-left whitespace-nowrap hidden" id="reportTableWaste">
+                                <thead class="bg-red-700 text-white sticky top-0 shadow-sm">
+                                    <tr>
+                                        <th class="p-3 font-semibold text-sm">Tanggal</th>
+                                        <th class="p-3 font-semibold text-sm">Lokasi Gudang</th>
+                                        <th class="p-3 font-semibold text-sm">Nama Barang</th>
+                                        <th class="p-3 font-semibold text-sm text-center">Qty Waste</th>
+                                        <th class="p-3 font-semibold text-sm">Keterangan Waste</th>
+                                        <th class="p-3 font-semibold text-sm">Petugas</th>
+                                        <th class="p-3 font-semibold text-sm text-center">Foto</th>
+                                        <th class="p-3 font-semibold text-sm text-center">PDF</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reportWasteBody"></tbody>
+                            </table>
+                            <table class="w-full text-left whitespace-nowrap hidden" id="reportTableCeklis">
+                                <thead class="bg-teal-700 text-white sticky top-0 shadow-sm">
+                                    <tr>
+                                        <th class="p-3 font-semibold text-sm">Tanggal & Jam</th>
+                                        <th class="p-3 font-semibold text-sm">Jenis Form Ceklis</th>
+                                        <th class="p-3 font-semibold text-sm">Detail / Suhu</th>
+                                        <th class="p-3 font-semibold text-sm text-center">Hasil Ceklis</th>
+                                        <th class="p-3 font-semibold text-sm">Petugas</th>
+                                        <th class="p-3 font-semibold text-sm text-center">Preview PDF</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reportCeklisBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleReportSearchInput(val) {
+            filterReport();
+            const dropdown = document.getElementById('reportSearchDropdown');
+            if (!dropdown) return;
+            const q = String(val || '').trim().toLowerCase();
+            if (!q) {
+                dropdown.classList.add('hidden');
+                return;
+            }
+            const matches = state.masterBarang.filter(b =>
+                String(b.nama_barang).toLowerCase().includes(q) ||
+                String(b.id_barang).toLowerCase().includes(q)
+            ).slice(0, 10);
+
+            if (matches.length > 0) {
+                dropdown.innerHTML = matches.map(b => `
+                    <div class="live-search-item text-sm border-b" onclick="selectReportProduct('${String(b.nama_barang).replace(/'/g, "\\'")}')">
+                        <div class="font-semibold text-gray-800">${b.nama_barang}</div>
+                        <div class="text-xs text-gray-500">SKU: ${b.id_barang} | Utama: ${b.stok_utama} | Cadangan: ${b.stok_cadangan}</div>
+                    </div>
+                `).join('');
+                dropdown.classList.remove('hidden');
+            } else {
+                dropdown.innerHTML = '<div class="p-2 text-xs text-gray-500 text-center">Produk tidak ditemukan</div>';
+                dropdown.classList.remove('hidden');
+            }
+        }
+
+        function selectReportProduct(namaBarang) {
+            const input = document.getElementById('filterNama');
+            const dropdown = document.getElementById('reportSearchDropdown');
+            if (input) input.value = namaBarang;
+            if (dropdown) dropdown.classList.add('hidden');
+            filterReport();
+        }
+
+        document.addEventListener('click', function(e) {
+            const dropdown = document.getElementById('reportSearchDropdown');
+            const input = document.getElementById('filterNama');
+            if (dropdown && input && !dropdown.contains(e.target) && e.target !== input) {
+                dropdown.classList.add('hidden');
+            }
+        });
+
+        function applyMonthFilter(monthVal) {
+            const tMulai = document.getElementById('filterTglMulai');
+            const tAkhir = document.getElementById('filterTglAkhir');
+            if (!monthVal) {
+                if (tMulai) tMulai.value = '';
+                if (tAkhir) tAkhir.value = '';
+                filterReport();
+                return;
+            }
+            const [year, month] = monthVal.split('-').map(Number);
+            const lastDay = new Date(year, month, 0).getDate();
+            if (tMulai) tMulai.value = `${monthVal}-01`;
+            if (tAkhir) tAkhir.value = `${monthVal}-${String(lastDay).padStart(2, '0')}`;
+            filterReport();
+        }
+
+        function switchReportTab(tab) {
+            currentReportTab = tab;
+            const inactiveClass = "px-4 py-2 bg-white text-gray-600 border border-gray-300 rounded shadow-sm text-sm font-bold hover:bg-gray-50";
+            const activeBlue = "px-4 py-2 bg-blue-600 text-white rounded shadow-sm text-sm font-bold";
+            const activeRed = "px-4 py-2 bg-red-600 text-white rounded shadow-sm text-sm font-bold";
+            const activeTeal = "px-4 py-2 bg-teal-600 text-white rounded shadow-sm text-sm font-bold";
+
+            document.getElementById('tabBtnRekap').className = tab === 'rekap' ? activeBlue : inactiveClass;
+            document.getElementById('tabBtnWaste').className = tab === 'waste' ? activeRed : inactiveClass;
+            document.getElementById('tabBtnCeklis').className = tab === 'ceklis' ? activeTeal : inactiveClass;
+
+            document.getElementById('reportTableRekap').classList.toggle('hidden', tab !== 'rekap');
+            document.getElementById('reportTableWaste').classList.toggle('hidden', tab !== 'waste');
+            document.getElementById('reportTableCeklis').classList.toggle('hidden', tab !== 'ceklis');
+
+            document.getElementById('filterNamaContainer').classList.toggle('hidden', tab === 'ceklis');
+            document.getElementById('filterCeklisFormContainer').classList.toggle('hidden', tab !== 'ceklis');
+            document.getElementById('filterBulanContainer').classList.toggle('hidden', tab !== 'waste');
+            document.getElementById('filterGudangContainer').classList.toggle('hidden', tab === 'ceklis');
+
+            filterReport();
+        }
+
+        function filterReport() {
+            const term = document.getElementById('filterNama')?.value.toLowerCase() || '';
+            const tMulai = document.getElementById('filterTglMulai')?.value;
+            const tAkhir = document.getElementById('filterTglAkhir')?.value;
+            const summaryBadge = document.getElementById('reportSummaryBadge');
+
+            if (currentReportTab === 'rekap') {
+                if (summaryBadge) summaryBadge.innerText = '';
+                let filtered = state.masterBarang;
+                if (term) filtered = filtered.filter(b => b.nama_barang.toLowerCase().includes(term) || b.id_barang.toLowerCase().includes(term));
+
+                let html = '';
+                filtered.forEach(b => {
+                    let sUtamaAkhirReal = parseInt(b.stok_utama) || 0;
+                    let sCadanganAkhirReal = parseInt(b.stok_cadangan) || 0;
+                    
+                    let trxs = state.transaksi.filter(t => String(t.id_barang).trim() === String(b.id_barang).trim()).sort((a,b) => (a.tanggal+b.waktu).localeCompare(b.tanggal+b.waktu));
+
+                    let masukPeriode = 0, keluarPeriode = 0;
+                    let totalMasukGlobal = 0, totalKeluarGlobal = 0;
+
+                    trxs.forEach(t => {
+                        let qty = parseInt(t.qty) || 0;
+                        let jenis = String(t.jenis || '').trim();
+                        let tglTrx = t.tanggal;
+
+                        let isBefore = (tMulai && tglTrx < tMulai);
+                        let isAfter = (tAkhir && tglTrx > tAkhir);
+                        let isDuring = !isBefore && !isAfter;
+
+                        if (jenis.includes('Masuk') && !jenis.includes('Transfer')) {
+                            if (isDuring) masukPeriode += qty;
+                            totalMasukGlobal += qty;
+                        } else if (jenis.includes('Keluar') && !jenis.includes('Transfer')) {
+                            if (isDuring) keluarPeriode += qty;
+                            totalKeluarGlobal += qty;
+                        }
+                    });
+
+                    let stokAwalUtama = sUtamaAkhirReal - totalMasukGlobal + totalKeluarGlobal;
+                    if (stokAwalUtama < 0) stokAwalUtama = 0;
+                    let stokAwalCadangan = 0;
+
+                    let totalAwal = stokAwalUtama + stokAwalCadangan;
+                    let utamaAkhir = totalAwal + masukPeriode - keluarPeriode;
+                    let cadanganAkhir = sCadanganAkhirReal;
+
+                    html += `
+                        <tr class="border-b text-sm hover:bg-gray-50">
+                            <td class="p-2">${b.id_barang}</td>
+                            <td class="p-2 font-bold truncate max-w-[200px]" title="${b.nama_barang}">${b.nama_barang}</td>
+                            <td class="p-2 font-bold text-blue-700 bg-blue-50/40 text-center">${stokAwalUtama}</td>
+                            <td class="p-2 font-bold text-amber-700 bg-amber-50/40 text-center">${stokAwalCadangan}</td>
+                            <td class="p-2 font-bold text-green-600 bg-green-50/50 text-center">+${masukPeriode}</td>
+                            <td class="p-2 font-bold text-red-600 bg-red-50/50 text-center">-${keluarPeriode}</td>
+                            <td class="p-2 font-bold text-blue-700 bg-blue-50/50 text-center">${utamaAkhir}</td>
+                            <td class="p-2 font-bold text-amber-700 bg-amber-50/50 text-center">${cadanganAkhir}</td>
+                        </tr>
+                    `;
+                });
+                document.getElementById('rekapBody').innerHTML = html || '<tr><td colspan="8" class="p-4 text-center text-gray-500">Data rekap tidak ditemukan</td></tr>';
+            
+            } else if (currentReportTab === 'waste') {
+                const gudangFilter = document.getElementById('filterGudang')?.value || 'Semua';
+                let wasteList = state.transaksi.filter(t => t.jenis === 'Waste');
+                if (term) wasteList = wasteList.filter(t => String(t.nama_barang).toLowerCase().includes(term) || String(t.id_barang).toLowerCase().includes(term));
+                if (tMulai) wasteList = wasteList.filter(t => t.tanggal >= tMulai);
+                if (tAkhir) wasteList = wasteList.filter(t => t.tanggal <= tAkhir);
+                if (gudangFilter !== 'Semua') {
+                    wasteList = wasteList.filter(t => {
+                        const isCad = String(t.keterangan || '').toLowerCase().includes('cadangan');
+                        return gudangFilter === 'Gudang Cadangan' ? isCad : !isCad;
+                    });
+                }
+                wasteList.sort((a,b) => (b.tanggal+b.waktu).localeCompare(a.tanggal+a.waktu));
+
+                const totalQtyWaste = wasteList.reduce((acc, w) => acc + (parseInt(w.qty) || 0), 0);
+                if (summaryBadge) summaryBadge.innerHTML = `<span class="px-2.5 py-1 bg-red-100 text-red-700 rounded-md">Total Item Waste: <b>${wasteList.length}</b> catatan | Total Qty: <b>${totalQtyWaste}</b></span>`;
+
+                document.getElementById('reportWasteBody').innerHTML = wasteList.map((w, idx) => {
+                    const key = `${w.id_barang}_${w.tanggal}_${w.waktu}_${idx}`;
+                    const fotoSrc = w.foto || state.wastePhotosMap[key] || state.wastePhotosMap[`${w.id_barang}_${w.tanggal}_${w.waktu}`] || '';
+                    if (fotoSrc) state.wastePhotosMap[key] = fotoSrc;
+                    const gudangLabel = String(w.keterangan || '').toLowerCase().includes('cadangan') ? 'Gudang Cadangan' : 'Gudang Utama';
+                    const ketBersih = String(w.keterangan || '').replace(/^\[.*?\]\s*/, '') || '-';
+                    return `
+                        <tr class="border-b text-sm hover:bg-red-50/30">
+                            <td class="p-2 whitespace-nowrap">${w.tanggal} <span class="text-xs text-gray-400">${w.waktu}</span></td>
+                            <td class="p-2 font-semibold text-blue-700">${gudangLabel}</td>
+                            <td class="p-2 font-bold">${w.nama_barang} <span class="text-xs font-normal text-gray-400">(${w.id_barang})</span></td>
+                            <td class="p-2 text-center font-bold text-red-600">-${w.qty}</td>
+                            <td class="p-2 text-xs text-gray-600 max-w-[200px] truncate" title="${ketBersih}">${ketBersih}</td>
+                            <td class="p-2 text-xs">${w.petugas || '-'}</td>
+                            <td class="p-2 text-center">
+                                ${fotoSrc ? `<img src="${fotoSrc}" onclick="previewSingleWastePDF('${key}')" class="w-9 h-9 object-cover rounded border mx-auto cursor-pointer hover:scale-110 transition-transform" title="Klik untuk Preview PDF">` : '<span class="text-xs text-gray-400">-</span>'}
+                            </td>
+                            <td class="p-2 text-center">
+                                <button onclick="previewSingleWastePDF('${key}')" class="bg-red-100 hover:bg-red-200 text-red-700 px-2.5 py-1 rounded text-xs font-bold"><i class="fas fa-file-pdf mr-1"></i>PDF</button>
+                            </td>
+                        </tr>
+                    `;
+                }).join('') || '<tr><td colspan="8" class="p-6 text-center text-sm text-gray-500">Tidak ada data waste pada tanggal / bulan yang dipilih</td></tr>';
+            } else if (currentReportTab === 'ceklis') {
+                const formFilter = document.getElementById('filterCeklisForm')?.value || 'Semua';
+                let records = state.ceklisRecords || [];
+                if (formFilter !== 'Semua') records = records.filter(r => r.formId === formFilter);
+                if (tMulai) records = records.filter(r => r.tanggal >= tMulai);
+                if (tAkhir) records = records.filter(r => r.tanggal <= tAkhir);
+                records = [...records].sort((a,b) => (b.tanggal + (b.waktu || '')).localeCompare(a.tanggal + (a.waktu || '')));
+
+                if (summaryBadge) summaryBadge.innerHTML = `<span class="px-2.5 py-1 bg-teal-100 text-teal-800 rounded-md">Total Ceklis Harian Tersimpan: <b>${records.length}</b> dokumen</span>`;
+
+                document.getElementById('reportCeklisBody').innerHTML = records.map(r => {
+                    const okCount = r.hasil.filter(h => h.status === 'OK').length;
+                    const detailInfo = [r.suhu ? `Suhu: ${r.suhu}` : '', r.ref ? `Ref: ${r.ref}` : ''].filter(Boolean).join(' | ') || '-';
+                    return `
+                        <tr class="border-b text-sm hover:bg-teal-50/30">
+                            <td class="p-2 whitespace-nowrap font-medium">${r.tanggal} <span class="text-xs text-gray-400">${r.waktu || ''}</span></td>
+                            <td class="p-2 font-bold text-teal-800">${r.formNama}</td>
+                            <td class="p-2 text-xs text-gray-600">${detailInfo}</td>
+                            <td class="p-2 text-center"><span class="px-2 py-0.5 rounded-full text-xs font-bold ${okCount === r.hasil.length ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'}">${okCount}/${r.hasil.length} OK</span></td>
+                            <td class="p-2 text-xs">${r.petugas}</td>
+                            <td class="p-2 text-center">
+                                <button onclick="previewCeklisPDF('${r.id}')" class="bg-red-100 hover:bg-red-200 text-red-700 px-2.5 py-1 rounded text-xs font-bold"><i class="fas fa-file-pdf mr-1"></i>PDF</button>
+                            </td>
+                        </tr>
+                    `;
+                }).join('') || '<tr><td colspan="6" class="p-6 text-center text-sm text-gray-500">Belum ada data ceklis harian tersimpan pada tanggal tersebut</td></tr>';
+            }
+        }
+
+        function exportExcel() {
+            const tableId = currentReportTab === 'rekap' ? 'reportTableRekap' : (currentReportTab === 'waste' ? 'reportTableWaste' : 'reportTableCeklis');
+            const sheetName = currentReportTab === 'rekap' ? 'Rekap_Stok' : (currentReportTab === 'waste' ? 'Report_Waste' : 'Report_Ceklis');
+            XLSX.writeFile(XLSX.utils.table_to_book(document.getElementById(tableId), {sheet: sheetName}), `Laporan_${sheetName}.xlsx`);
+        }
+
+        function exportPDF() {
+            if (currentReportTab === 'waste') {
+                exportAllWastePDF();
+                return;
+            }
+            if (currentReportTab === 'ceklis') {
+                exportAllCeklisPDF();
+                return;
+            }
+            const doc = new window.jspdf.jsPDF('l');
+            const tMulai = document.getElementById('filterTglMulai')?.value;
+            const tAkhir = document.getElementById('filterTglAkhir')?.value;
+            const term = document.getElementById('filterNama')?.value.trim() || '';
+            const lokasiGudang = document.getElementById('filterGudang')?.value || 'Semua';
+
+            let periodeText = 'Semua Periode';
+            if (tMulai && tAkhir) periodeText = `${tMulai} s/d ${tAkhir}`;
+            else if (tMulai) periodeText = `Mulai ${tMulai}`;
+            else if (tAkhir) periodeText = `Sampai ${tAkhir}`;
+
+            let filtered = state.masterBarang;
+            if (term) {
+                const q = term.toLowerCase();
+                filtered = filtered.filter(b => b.nama_barang.toLowerCase().includes(q) || b.id_barang.toLowerCase().includes(q));
+            }
+
+            let itemSkuText = 'Semua Item / SKU';
+            if (filtered.length === 1) {
+                itemSkuText = `${filtered[0].nama_barang} (${filtered[0].id_barang})`;
+            } else if (term) {
+                itemSkuText = `Pencarian: "${term}" (${filtered.length} item)`;
+            }
+
+            let pdfHeaders = ['Tanggal', 'Keterangan / Jenis', 'Masuk', 'Keluar'];
+            if (lokasiGudang === 'Gudang Utama') {
+                pdfHeaders.push('Stok Utama');
+            } else if (lokasiGudang === 'Gudang Cadangan') {
+                pdfHeaders.push('Stok Cadangan');
+            } else {
+                pdfHeaders.push('Stok Utama', 'Stok Cadangan');
+            }
+
+            let pdfRows = [];
+            filtered.forEach(b => {
+                let sUtamaAkhirReal = parseInt(b.stok_utama) || 0;
+                let sCadanganAkhirReal = parseInt(b.stok_cadangan) || 0;
+                let trxs = state.transaksi.filter(t => String(t.id_barang).trim() === String(b.id_barang).trim())
+                    .sort((a, b) => (a.tanggal + a.waktu).localeCompare(b.tanggal + b.waktu));
+
+                let totalMasukUtamaGlobal = 0, totalKeluarUtamaGlobal = 0;
+                let totalMasukCadGlobal = 0, totalKeluarCadGlobal = 0;
+
+                trxs.forEach(t => {
+                    let qty = parseInt(t.qty) || 0;
+                    let jenis = String(t.jenis || '').trim();
+                    let isCad = String(t.keterangan || '').toLowerCase().includes('cadangan');
+
+                    if (jenis === 'Masuk') {
+                        if (isCad) totalMasukCadGlobal += qty; else totalMasukUtamaGlobal += qty;
+                    } else if (jenis === 'Keluar' || jenis === 'Waste') {
+                        if (isCad) totalKeluarCadGlobal += qty; else totalKeluarUtamaGlobal += qty;
+                    } else if (jenis === 'Transfer Keluar') {
+                        if (String(t.keterangan || '').includes('dari [Gudang Utama]')) totalKeluarUtamaGlobal += qty;
+                        if (String(t.keterangan || '').includes('dari [Gudang Cadangan]')) totalKeluarCadGlobal += qty;
+                    } else if (jenis === 'Transfer Masuk') {
+                        if (String(t.keterangan || '').includes('di [Gudang Utama]')) totalMasukUtamaGlobal += qty;
+                        if (String(t.keterangan || '').includes('di [Gudang Cadangan]')) totalMasukCadGlobal += qty;
+                    }
+                });
+
+                let runUtama = Math.max(0, sUtamaAkhirReal - totalMasukUtamaGlobal + totalKeluarUtamaGlobal);
+                let runCadangan = Math.max(0, sCadanganAkhirReal - totalMasukCadGlobal + totalKeluarCadGlobal);
+
+                trxs.forEach(t => {
+                    if (tMulai && t.tanggal < tMulai) {
+                        let qty = parseInt(t.qty) || 0;
+                        let jenis = String(t.jenis || '').trim();
+                        let isCad = String(t.keterangan || '').toLowerCase().includes('cadangan');
+                        if (jenis === 'Masuk') { if (isCad) runCadangan += qty; else runUtama += qty; }
+                        else if (jenis === 'Keluar' || jenis === 'Waste') { if (isCad) runCadangan -= qty; else runUtama -= qty; }
+                        else if (jenis === 'Transfer Keluar') {
+                            if (String(t.keterangan || '').includes('dari [Gudang Utama]')) runUtama -= qty;
+                            if (String(t.keterangan || '').includes('dari [Gudang Cadangan]')) runCadangan -= qty;
+                        } else if (jenis === 'Transfer Masuk') {
+                            if (String(t.keterangan || '').includes('di [Gudang Utama]')) runUtama += qty;
+                            if (String(t.keterangan || '').includes('di [Gudang Cadangan]')) runCadangan += qty;
+                        }
+                    }
+                });
+
+                if (filtered.length > 1) {
+                    let groupRow = [{ content: `${b.nama_barang} (${b.id_barang})`, colSpan: pdfHeaders.length, styles: { fillColor: [226, 232, 240], fontStyle: 'bold', textColor: [15, 23, 42] } }];
+                    pdfRows.push(groupRow);
+                }
+
+                let rowAwal = [tMulai || 'Awal Periode', 'Stok Awal', '-', '-'];
+                if (lokasiGudang === 'Gudang Utama') rowAwal.push(runUtama);
+                else if (lokasiGudang === 'Gudang Cadangan') rowAwal.push(runCadangan);
+                else rowAwal.push(runUtama, runCadangan);
+                pdfRows.push(rowAwal);
+
+                let trxPeriode = trxs.filter(t => (!tMulai || t.tanggal >= tMulai) && (!tAkhir || t.tanggal <= tAkhir));
+                trxPeriode.forEach(t => {
+                    let qty = parseInt(t.qty) || 0;
+                    let jenis = String(t.jenis || '').trim();
+                    let ket = String(t.keterangan || '');
+                    let isCad = ket.toLowerCase().includes('cadangan');
+                    let inVal = '-', outVal = '-';
+                    let relevant = true;
+
+                    if (jenis === 'Masuk') {
+                        if (isCad) runCadangan += qty; else runUtama += qty;
+                        inVal = `+${qty}`;
+                        if (lokasiGudang === 'Gudang Utama' && isCad) relevant = false;
+                        if (lokasiGudang === 'Gudang Cadangan' && !isCad) relevant = false;
+                    } else if (jenis === 'Keluar' || jenis === 'Waste') {
+                        if (isCad) runCadangan -= qty; else runUtama -= qty;
+                        outVal = `-${qty}`;
+                        if (lokasiGudang === 'Gudang Utama' && isCad) relevant = false;
+                        if (lokasiGudang === 'Gudang Cadangan' && !isCad) relevant = false;
+                    } else if (jenis === 'Transfer Keluar') {
+                        let dariUtama = ket.includes('dari [Gudang Utama]');
+                        let dariCad = ket.includes('dari [Gudang Cadangan]');
+                        if (dariUtama) runUtama -= qty;
+                        if (dariCad) runCadangan -= qty;
+                        outVal = `-${qty}`;
+                        if (lokasiGudang === 'Gudang Utama' && !dariUtama) relevant = false;
+                        if (lokasiGudang === 'Gudang Cadangan' && !dariCad) relevant = false;
+                    } else if (jenis === 'Transfer Masuk') {
+                        let keUtama = ket.includes('di [Gudang Utama]');
+                        let keCad = ket.includes('di [Gudang Cadangan]');
+                        if (keUtama) runUtama += qty;
+                        if (keCad) runCadangan += qty;
+                        inVal = `+${qty}`;
+                        if (lokasiGudang === 'Gudang Utama' && !keUtama) relevant = false;
+                        if (lokasiGudang === 'Gudang Cadangan' && !keCad) relevant = false;
+                    } else if (jenis === 'Penyesuaian') {
+                        if (isCad) runCadangan += qty; else runUtama += qty;
+                        if (qty >= 0) inVal = `+${qty}`; else outVal = `${qty}`;
+                        if (lokasiGudang === 'Gudang Utama' && isCad) relevant = false;
+                        if (lokasiGudang === 'Gudang Cadangan' && !isCad) relevant = false;
+                    }
+
+                    if (relevant) {
+                        let r = [t.tanggal, `${jenis}${ket ? ' - ' + ket : ''}`, inVal, outVal];
+                        if (lokasiGudang === 'Gudang Utama') r.push(runUtama);
+                        else if (lokasiGudang === 'Gudang Cadangan') r.push(runCadangan);
+                        else r.push(runUtama, runCadangan);
+                        pdfRows.push(r);
+                    }
+                });
+            });
+
+            doc.setFontSize(14);
+            doc.text("Laporan Rekap Stok Per Item / Per SKU", 14, 15);
+            doc.setFontSize(10);
+            doc.text(`Tanggal / Periode : ${periodeText}`, 14, 21);
+            doc.text(`Nama Barang / SKU : ${itemSkuText} | Lokasi: ${lokasiGudang}`, 14, 27);
+
+            doc.autoTable({
+                head: [pdfHeaders],
+                body: pdfRows,
+                startY: 32,
+                theme: 'grid',
+                headStyles: { fillColor: [30, 41, 59] },
+                styles: { fontSize: 8 }
+            });
+
+            let visualBodyHtml = pdfRows.map(r => {
+                if (r.length === 1 && r[0].colSpan) {
+                    return `<tr class="bg-slate-200 font-bold"><td colspan="${pdfHeaders.length}" class="p-2 border">${r[0].content}</td></tr>`;
+                }
+                const isStokAwal = r[1] === 'Stok Awal';
+                return `<tr class="border-b ${isStokAwal ? 'bg-blue-50/70 font-bold' : ''}">
+                    ${r.map((cell, idx) => `<td class="p-2 border ${idx >= 2 ? 'text-center' : ''}">${cell}</td>`).join('')}
+                </tr>`;
+            }).join('');
+
+            const visualHtml = `
+                <div class="mb-4 border-b pb-3">
+                    <h2 class="text-lg font-bold text-gray-900">Laporan Rekap Stok Per Item / Per SKU</h2>
+                    <p class="text-xs text-gray-700 mt-1"><b>Tanggal / Periode :</b> ${periodeText}</p>
+                    <p class="text-xs text-gray-700 mt-0.5"><b>Nama Barang / SKU :</b> ${itemSkuText}</p>
+                    <p class="text-xs text-gray-700 mt-0.5"><b>Lokasi Gudang :</b> ${lokasiGudang}</p>
+                </div>
+                <div class="overflow-x-auto text-xs">
+                    <table class="w-full border-collapse border border-gray-300 text-left">
+                        <thead class="bg-slate-800 text-white">
+                            <tr>${pdfHeaders.map((h, i) => `<th class="p-2 border border-gray-300 ${i >= 2 ? 'text-center' : ''}">${h}</th>`).join('')}</tr>
+                        </thead>
+                        <tbody>${visualBodyHtml || `<tr><td colspan="${pdfHeaders.length}" class="p-3 text-center text-gray-500">Tidak ada data</td></tr>`}</tbody>
+                    </table>
+                </div>
+            `;
+            openPdfPreview(doc, `Laporan_Rekap_Stok_${new Date().toISOString().split('T')[0]}.pdf`, visualHtml);
+        }
+
+        function renderUsers() {
+            let tr = state.usersData.map(u => `<tr class="border-b"><td class="p-3 text-sm font-medium">${u.username}</td><td class="p-3 text-sm capitalize font-bold text-blue-600">${u.role || 'admin'}</td><td class="p-3 text-sm text-gray-400">********</td><td class="p-3 text-sm"><button onclick="editUser('${u.id_user}')" class="text-blue-500 hover:text-blue-700 mr-3" title="Edit"><i class="fas fa-edit"></i></button>${u.username!=='admin'?`<button onclick="deleteUser('${u.id_user}')" class="text-red-500 hover:text-red-700" title="Hapus"><i class="fas fa-trash"></i></button>`:''}</td></tr>`).join('');
+            return `
+                <div class="bg-white rounded-xl shadow-sm border overflow-hidden flex flex-col h-full max-w-4xl mx-auto">
+                    <div class="p-4 border-b flex justify-between items-center bg-gray-50">
+                        <div>
+                            <h3 class="font-semibold text-gray-800">Manajemen Pengguna</h3>
+                            <p class="text-xs text-gray-500">Buat akun baru menggunakan Email atau Username langsung tersimpan ke Supabase</p>
+                        </div>
+                        <button onclick="openFormUser()" class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded text-sm font-bold shadow-sm transition-colors"><i class="fas fa-user-plus mr-1"></i> Tambah User</button>
+                    </div>
+                    <div class="flex-1 overflow-auto p-4">
+                        <table class="w-full text-left border">
+                            <thead class="bg-gray-100">
+                                <tr><th class="p-3 font-semibold text-sm">Email / Username</th><th class="p-3 font-semibold text-sm">Hak Akses</th><th class="p-3 font-semibold text-sm">Password</th><th class="p-3 font-semibold text-sm">Aksi</th></tr>
+                            </thead>
+                            <tbody>${tr || '<tr><td colspan="4" class="p-4 text-center text-gray-500">Belum ada data user</td></tr>'}</tbody>
+                        </table>
+                    </div>
+                </div>
+                <div id="modalUser" class="fixed inset-0 bg-black/60 hidden z-50 flex items-center justify-center p-4">
+                    <div class="bg-white rounded-xl shadow-2xl w-full max-w-sm overflow-hidden modal-animate">
+                        <div class="p-4 border-b flex justify-between items-center bg-gray-50">
+                            <h3 class="font-bold text-gray-800" id="modalUserTitle">Tambah User</h3>
+                            <button onclick="closeModal('modalUser')" class="text-gray-500 hover:text-red-500"><i class="fas fa-times"></i></button>
+                        </div>
+                        <form onsubmit="saveUser(event)" class="p-4">
+                            <input type="hidden" id="formUserId">
+                            <div class="mb-3">
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Email / Username</label>
+                                <input type="text" id="formUsername" placeholder="user@domain.com atau namauser" class="w-full px-3 py-2 border rounded focus:outline-none focus:border-purple-500 text-sm" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Password</label>
+                                <input type="text" id="formPassword" placeholder="Minimal 6 karakter" class="w-full px-3 py-2 border rounded focus:outline-none focus:border-purple-500 text-sm" required>
+                            </div>
+                            <div class="mt-4 flex justify-end gap-2">
+                                <button type="button" onclick="closeModal('modalUser')" class="px-4 py-2 border rounded text-sm hover:bg-gray-50">Batal</button>
+                                <button type="submit" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded text-sm font-bold">Simpan ke Supabase</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openFormUser(u = null) {
+            document.getElementById('modalUserTitle').innerText = u ? 'Edit User' : 'Tambah User';
+            document.getElementById('formUserId').value = u ? u.id_user : 'U' + new Date().getTime();
+            document.getElementById('formUsername').value = u ? u.username : ''; 
+            document.getElementById('formUsername').readOnly = u && u.username === 'admin';
+            document.getElementById('formPassword').value = u ? u.password : '';
+            document.getElementById('modalUser').classList.remove('hidden');
+        }
+
+        function editUser(id) { const u = state.usersData.find(x => x.id_user === id); if(u) openFormUser(u); }
+
+        function deleteUser(id) {
+            showConfirm("Hapus User", "Apakah Anda yakin ingin menghapus user ini?", async () => {
+                showLoading(true, "Menghapus User...");
+                const res = await fetchGAS('deleteUser', {id});
+                if(res.status === 'success') { await loadAppData(); showMessage("Sukses", "User berhasil dihapus.", "success"); }
+                else { showMessage("Gagal", res.message || "Gagal menghapus user.", "error"); }
+                showLoading(false); switchView('users');
+            });
+        }
+
+        async function saveUser(e) {
+            e.preventDefault();
+            const usernameVal = document.getElementById('formUsername').value.trim();
+            const passwordVal = document.getElementById('formPassword').value.trim();
+            closeModal('modalUser'); 
+            showLoading(true, "Menyimpan User ke Supabase...");
+            const res = await fetchGAS('saveUser', { 
+                id_user: document.getElementById('formUserId').value, 
+                username: usernameVal, 
+                password: passwordVal, 
+                role: 'admin' 
+            });
+            if(res.status === 'success') { 
+                await loadAppData(); 
+                showMessage("Sukses", "Akun user berhasil disimpan ke database Supabase.", "success"); 
+            } else { 
+                showMessage("Gagal", res.message || "Terjadi kesalahan sistem saat menyimpan user.", "error"); 
+            }
+            showLoading(false); 
+            switchView('users');
+        }
+
+        // ==================== FITUR WASTE (FOTO KOMPRESI + PREVIEW PDF) ====================
+        function renderWaste() {
+            state.wastePhotoBase64 = '';
+            const wasteTrx = state.transaksi.filter(t => t.jenis === 'Waste').sort((a,b) => (b.tanggal+b.waktu).localeCompare(a.tanggal+a.waktu));
+            const todayDate = new Date().toISOString().split('T')[0];
+            const gudangOptions = state.gudangList.map(g => `<option value="${g}">${g}</option>`).join('');
+
+            let trHtml = wasteTrx.map((t, idx) => {
+                const key = `${t.id_barang}_${t.tanggal}_${t.waktu}_${idx}`;
+                const fotoSrc = t.foto || state.wastePhotosMap[key] || state.wastePhotosMap[`${t.id_barang}_${t.tanggal}_${t.waktu}`] || '';
+                if (fotoSrc) state.wastePhotosMap[key] = fotoSrc;
+                const gudangLabel = String(t.keterangan || '').toLowerCase().includes('cadangan') ? 'Gudang Cadangan' : 'Gudang Utama';
+                const ketClean = String(t.keterangan || '').replace(/^\[.*?\]\s*/, '') || '-';
+
+                return `<tr class="border-b text-sm hover:bg-gray-50">
+                    <td class="p-2 whitespace-nowrap">${t.tanggal} <span class="text-xs text-gray-400">${t.waktu}</span></td>
+                    <td class="p-2 font-semibold text-blue-600">${gudangLabel}</td>
+                    <td class="p-2 font-medium truncate max-w-[160px]" title="${t.nama_barang}">${t.nama_barang}</td>
+                    <td class="p-2 text-center font-bold text-red-600">-${t.qty}</td>
+                    <td class="p-2 text-xs text-gray-600 truncate max-w-[160px]" title="${ketClean}">${ketClean}</td>
+                    <td class="p-2 text-center">
+                        ${fotoSrc ? `<img src="${fotoSrc}" onclick="previewSingleWastePDF('${key}')" class="w-10 h-10 object-cover rounded border mx-auto cursor-pointer hover:scale-110 transition-transform" title="Klik untuk Preview PDF">` : '<span class="text-xs text-gray-400">Tanpa Foto</span>'}
+                    </td>
+                    <td class="p-2 text-center">
+                        <button onclick="previewSingleWastePDF('${key}')" class="bg-red-100 hover:bg-red-200 text-red-700 px-2.5 py-1 rounded text-xs font-bold" title="Preview PDF"><i class="fas fa-file-pdf mr-1"></i>PDF</button>
+                    </td>
+                </tr>`;
+            }).join('');
+
+            return `
+                <div class="flex flex-col lg:flex-row gap-4 h-full">
+                    <div class="w-full lg:w-1/3 bg-white rounded-xl shadow-sm border border-gray-100 p-4 h-fit overflow-y-auto max-h-full">
+                        <div class="flex justify-between items-center border-b pb-2 mb-3">
+                            <h3 class="font-bold text-red-600"><i class="fas fa-trash-alt mr-2"></i> Input Barang Waste</h3>
+                        </div>
+                        <form onsubmit="submitWaste(event)">
+                            <div class="mb-3">
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Tanggal</label>
+                                <input type="date" id="wasteTanggal" class="w-full px-3 py-2 border rounded text-sm" value="${todayDate}" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Lokasi Gudang</label>
+                                <select id="wasteGudang" class="w-full px-3 py-2 border rounded text-sm bg-white" required>${gudangOptions}</select>
+                            </div>
+                            <div class="mb-3 relative">
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Cari Nama Barang</label>
+                                <input type="text" id="wasteSearch" oninput="handleLiveSearchWaste(this.value)" class="w-full px-3 py-2 border rounded text-sm" placeholder="Ketik nama barang..." autocomplete="off" required>
+                                <div id="wasteSearchResults" class="live-search-results hidden"></div>
+                                <input type="hidden" id="wasteIdBarang" required>
+                            </div>
+                            <div class="mb-3 bg-red-50 p-2.5 rounded border border-red-100 hidden" id="wasteItemInfo">
+                                <p class="text-xs text-gray-600">Stok Utama: <span id="wasteStokUtama" class="font-bold text-blue-600">0</span> | Cadangan: <span id="wasteStokCadangan" class="font-bold text-amber-600">0</span></p>
+                            </div>
+                            <div class="mb-3">
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Quantity Waste <span id="wasteUnitLabel" class="text-red-600 ml-1"></span></label>
+                                <input type="number" id="wasteQty" min="1" class="w-full px-3 py-2 border rounded text-sm font-bold text-center text-red-600" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Foto Bukti Waste (Auto Compress)</label>
+                                <label class="flex flex-col items-center justify-center w-full p-3 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                                    <i class="fas fa-camera text-2xl text-gray-400 mb-1"></i>
+                                    <span class="text-xs text-gray-600 font-medium">Ambil Foto / Pilih Gambar</span>
+                                    <input type="file" id="wasteFotoInput" accept="image/*" capture="environment" class="hidden" onchange="handleWastePhotoCompress(event)">
+                                </label>
+                                <div id="wasteFotoPreviewBox" class="hidden mt-2 relative border rounded-lg p-2 bg-gray-50 text-center">
+                                    <img id="wasteFotoPreviewImg" src="" class="max-h-36 mx-auto rounded shadow-sm">
+                                    <p id="wasteFotoSizeInfo" class="text-[11px] text-green-600 font-semibold mt-1"></p>
+                                    <button type="button" onclick="clearWastePhoto()" class="mt-1 text-xs text-red-500 hover:underline"><i class="fas fa-times mr-1"></i>Hapus Foto</button>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Keterangan Waste</label>
+                                <textarea id="wasteKeterangan" rows="2" class="w-full px-3 py-2 border rounded text-sm" placeholder="Alasan kerusakan / expired / tumpah..." required></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-2.5 bg-red-600 text-white rounded font-bold hover:bg-red-700 shadow"><i class="fas fa-save mr-1"></i> Simpan Data Waste</button>
+                        </form>
+                    </div>
+
+                    <div class="w-full lg:w-2/3 bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden flex flex-col">
+                        <div class="p-4 border-b bg-gray-50 flex justify-between items-center">
+                            <h3 class="font-semibold text-gray-700">Riwayat Barang Waste</h3>
+                            <button onclick="exportAllWastePDF()" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded text-xs font-bold shadow-sm"><i class="fas fa-file-pdf mr-1"></i> Preview PDF Semua Waste</button>
+                        </div>
+                        <div class="flex-1 overflow-auto p-2">
+                            <table class="w-full text-left whitespace-nowrap">
+                                <thead class="bg-gray-100 text-gray-600 sticky top-0">
+                                    <tr>
+                                        <th class="p-2 font-semibold text-xs">Tanggal</th>
+                                        <th class="p-2 font-semibold text-xs">Gudang</th>
+                                        <th class="p-2 font-semibold text-xs">Barang</th>
+                                        <th class="p-2 font-semibold text-xs text-center">Qty</th>
+                                        <th class="p-2 font-semibold text-xs">Keterangan</th>
+                                        <th class="p-2 font-semibold text-xs text-center">Foto</th>
+                                        <th class="p-2 font-semibold text-xs text-center">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>${trHtml || '<tr><td colspan="7" class="p-6 text-center text-sm text-gray-500">Belum ada data barang waste</td></tr>'}</tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleLiveSearchWaste(val) {
+            const resContainer = document.getElementById('wasteSearchResults');
+            if(!val.trim()) { resContainer.classList.add('hidden'); return; }
+            const term = val.toLowerCase();
+            const matches = state.masterBarang.filter(b => b.nama_barang.toLowerCase().includes(term) || b.id_barang.toLowerCase().includes(term));
+            if(matches.length > 0) {
+                resContainer.innerHTML = matches.map(b => `<div class="live-search-item text-sm border-b" onclick="selectWasteItem('${b.id_barang}', '${b.nama_barang.replace(/'/g, "\\'")}', ${b.stok_utama}, ${b.stok_cadangan}, '${b.satuan || ''}')"><div class="font-semibold text-gray-800">${b.nama_barang}</div><div class="text-xs text-gray-500">Utama: <span class="font-bold text-blue-600">${b.stok_utama}</span> | Cadangan: <span class="font-bold text-amber-600">${b.stok_cadangan}</span> ${b.satuan || ''}</div></div>`).join('');
+                resContainer.classList.remove('hidden');
+            } else {
+                resContainer.innerHTML = '<div class="p-2 text-xs text-gray-500 text-center">Barang tidak ditemukan</div>';
+                resContainer.classList.remove('hidden');
+            }
+        }
+
+        function selectWasteItem(id, nama, sUtama, sCadangan, satuan) {
+            document.getElementById('wasteSearch').value = nama;
+            document.getElementById('wasteIdBarang').value = id;
+            document.getElementById('wasteSearchResults').classList.add('hidden');
+            document.getElementById('wasteStokUtama').innerText = sUtama;
+            document.getElementById('wasteStokCadangan').innerText = sCadangan;
+            document.getElementById('wasteUnitLabel').innerText = satuan ? `(${satuan})` : '';
+            document.getElementById('wasteItemInfo').classList.remove('hidden');
+        }
+
+        function handleWastePhotoCompress(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const MAX_DIM = 600;
+                    let width = img.width;
+                    let height = img.height;
+                    if (width > height) {
+                        if (width > MAX_DIM) { height = Math.round((height * MAX_DIM) / width); width = MAX_DIM; }
+                    } else {
+                        if (height > MAX_DIM) { width = Math.round((width * MAX_DIM) / height); height = MAX_DIM; }
+                    }
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.65);
+                    state.wastePhotoBase64 = compressedDataUrl;
+
+                    const sizeKB = Math.round((compressedDataUrl.length * 3 / 4) / 1024);
+                    document.getElementById('wasteFotoPreviewImg').src = compressedDataUrl;
+                    document.getElementById('wasteFotoSizeInfo').innerText = `Terkompresi otomatis: ~${sizeKB} KB (${width}x${height}px)`;
+                    document.getElementById('wasteFotoPreviewBox').classList.remove('hidden');
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearWastePhoto() {
+            state.wastePhotoBase64 = '';
+            const input = document.getElementById('wasteFotoInput');
+            if (input) input.value = '';
+            document.getElementById('wasteFotoPreviewBox').classList.add('hidden');
+        }
+
+        function submitWaste(e) {
+            e.preventDefault();
+            const idBrg = document.getElementById('wasteIdBarang').value;
+            const namaBrg = document.getElementById('wasteSearch').value;
+            const gudang = document.getElementById('wasteGudang').value;
+            const qty = parseInt(document.getElementById('wasteQty').value);
+            const ket = document.getElementById('wasteKeterangan').value;
+            const tgl = document.getElementById('wasteTanggal').value;
+
+            if (!idBrg) { showMessage("Perhatian", "Pilih barang terlebih dahulu dari daftar pencarian!", "error"); return; }
+
+            const now = new Date();
+            const wkt = now.toTimeString().split(' ')[0].substring(0,5);
+            const photoData = state.wastePhotoBase64 || '';
+
+            const payload = [{
+                tanggal: tgl,
+                waktu: wkt,
+                jenis: 'Waste',
+                gudang: gudang,
+                id_barang: idBrg,
+                nama_barang: namaBrg,
+                qty: qty,
+                petugas: state.user.username,
+                keterangan: `[${gudang}] ${ket}`,
+                foto: photoData
+            }];
+
+            showConfirm("Simpan Data Waste", `Catat ${qty} ${namaBrg} sebagai barang Waste dari ${gudang}?`, async () => {
+                showLoading(true, "Menyimpan Data Waste...");
+                if (photoData) {
+                    state.wastePhotosMap[`${idBrg}_${tgl}_${wkt}`] = photoData;
+                }
+                const res = await fetchGAS('saveTransaksiBulk', payload);
+                if (res.status === 'success') {
+                    state.wastePhotoBase64 = '';
+                    await loadAppData();
+                    showMessage("Sukses", "Data barang waste berhasil disimpan!", "success");
+                    switchView('waste');
+                } else {
+                    showMessage("Gagal", res.message || "Gagal menyimpan data waste ke server.", "error");
+                }
+                showLoading(false);
+            });
+        }
+
+        function previewSingleWastePDF(key) {
+            const wasteTrx = state.transaksi.filter(t => t.jenis === 'Waste').sort((a,b) => (b.tanggal+b.waktu).localeCompare(a.tanggal+a.waktu));
+            let item = null;
+            wasteTrx.forEach((t, idx) => {
+                const k = `${t.id_barang}_${t.tanggal}_${t.waktu}_${idx}`;
+                if (k === key) item = t;
+            });
+            if (!item) return;
+
+            const fotoSrc = item.foto || state.wastePhotosMap[key] || state.wastePhotosMap[`${item.id_barang}_${item.tanggal}_${item.waktu}`] || '';
+            const gudangLabel = String(item.keterangan || '').toLowerCase().includes('cadangan') ? 'Gudang Cadangan' : 'Gudang Utama';
+            const ketClean = String(item.keterangan || '').replace(/^\[.*?\]\s*/, '') || '-';
+
+            const doc = new window.jspdf.jsPDF();
+            doc.setFontSize(15);
+            doc.text("BERITA ACARA BARANG WASTE / KERUSAKAN", 14, 18);
+            doc.setFontSize(10);
+            doc.text(`Tanggal / Waktu : ${item.tanggal} ${item.waktu}`, 14, 27);
+            doc.text(`Lokasi Gudang   : ${gudangLabel}`, 14, 33);
+            doc.text(`Nama Barang     : ${item.nama_barang} (${item.id_barang})`, 14, 39);
+            doc.text(`Quantity Waste  : ${item.qty}`, 14, 45);
+            doc.text(`Petugas         : ${item.petugas || '-'}`, 14, 51);
+            doc.text(`Keterangan      : ${ketClean}`, 14, 57);
+
+            if (fotoSrc && fotoSrc.startsWith('data:image')) {
+                try {
+                    doc.text("Bukti Foto Waste:", 14, 67);
+                    doc.addImage(fotoSrc, 'JPEG', 14, 71, 85, 85);
+                } catch (err) {}
+            }
+
+            const visualHtml = `
+                <div class="border-b-2 border-red-600 pb-3 mb-4">
+                    <h2 class="text-lg font-bold text-red-700">BERITA ACARA BARANG WASTE / KERUSAKAN</h2>
+                    <p class="text-xs text-gray-500">Stock Card Digital - Dokumentasi Waste</p>
+                </div>
+                <table class="w-full text-sm mb-4 border-collapse">
+                    <tr class="border-b"><td class="py-2 font-bold w-40 text-gray-600">Tanggal & Waktu</td><td class="py-2">: ${item.tanggal} ${item.waktu}</td></tr>
+                    <tr class="border-b"><td class="py-2 font-bold text-gray-600">Lokasi Gudang</td><td class="py-2">: ${gudangLabel}</td></tr>
+                    <tr class="border-b"><td class="py-2 font-bold text-gray-600">Nama Barang / SKU</td><td class="py-2 font-bold">: ${item.nama_barang} (${item.id_barang})</td></tr>
+                    <tr class="border-b"><td class="py-2 font-bold text-gray-600">Quantity Waste</td><td class="py-2 font-bold text-red-600">: -${item.qty}</td></tr>
+                    <tr class="border-b"><td class="py-2 font-bold text-gray-600">Petugas</td><td class="py-2">: ${item.petugas || '-'}</td></tr>
+                    <tr class="border-b"><td class="py-2 font-bold text-gray-600">Keterangan Waste</td><td class="py-2">: ${ketClean}</td></tr>
+                </table>
+                <div>
+                    <p class="text-xs font-bold text-gray-700 mb-2">Foto Bukti Waste:</p>
+                    ${fotoSrc ? `<img src="${fotoSrc}" class="max-h-72 rounded-lg border shadow-sm">` : '<p class="text-xs text-gray-400 italic">Tidak ada foto dilampirkan</p>'}
+                </div>
+            `;
+            openPdfPreview(doc, `Waste_${item.id_barang}_${item.tanggal}.pdf`, visualHtml);
+        }
+
+        function exportAllWastePDF() {
+            const tMulai = currentReportTab === 'waste' ? document.getElementById('filterTglMulai')?.value : '';
+            const tAkhir = currentReportTab === 'waste' ? document.getElementById('filterTglAkhir')?.value : '';
+            const term = currentReportTab === 'waste' ? (document.getElementById('filterNama')?.value.toLowerCase() || '') : '';
+            const gudangFilter = currentReportTab === 'waste' ? (document.getElementById('filterGudang')?.value || 'Semua') : 'Semua';
+
+            let wasteTrx = state.transaksi.filter(t => t.jenis === 'Waste');
+            if (term) wasteTrx = wasteTrx.filter(t => String(t.nama_barang).toLowerCase().includes(term) || String(t.id_barang).toLowerCase().includes(term));
+            if (tMulai) wasteTrx = wasteTrx.filter(t => t.tanggal >= tMulai);
+            if (tAkhir) wasteTrx = wasteTrx.filter(t => t.tanggal <= tAkhir);
+            if (gudangFilter !== 'Semua') {
+                wasteTrx = wasteTrx.filter(t => {
+                    const isCad = String(t.keterangan || '').toLowerCase().includes('cadangan');
+                    return gudangFilter === 'Gudang Cadangan' ? isCad : !isCad;
+                });
+            }
+            wasteTrx.sort((a,b) => (b.tanggal+b.waktu).localeCompare(a.tanggal+a.waktu));
+
+            let periodeLabel = 'Semua Periode';
+            if (tMulai && tAkhir) periodeLabel = `${tMulai} s/d ${tAkhir}`;
+            else if (tMulai) periodeLabel = `Mulai ${tMulai}`;
+            else if (tAkhir) periodeLabel = `Sampai ${tAkhir}`;
+
+            const totalQty = wasteTrx.reduce((sum, w) => sum + (parseInt(w.qty) || 0), 0);
+            const doc = new window.jspdf.jsPDF('l');
+            doc.setFontSize(14);
+            doc.text("Laporan Rekap Barang Waste", 14, 15);
+            doc.setFontSize(10);
+            doc.text(`Periode: ${periodeLabel} | Lokasi: ${gudangFilter} | Total Qty Waste: ${totalQty}`, 14, 21);
+
+            const rows = wasteTrx.map(t => [
+                `${t.tanggal} ${t.waktu}`,
+                String(t.keterangan || '').toLowerCase().includes('cadangan') ? 'Gudang Cadangan' : 'Gudang Utama',
+                `${t.nama_barang} (${t.id_barang})`,
+                `-${t.qty}`,
+                String(t.keterangan || '').replace(/^\[.*?\]\s*/, '') || '-',
+                t.petugas || '-'
+            ]);
+
+            doc.autoTable({
+                head: [['Tanggal', 'Gudang', 'Nama Barang', 'Qty', 'Keterangan', 'Petugas']],
+                body: rows,
+                startY: 26,
+                theme: 'grid',
+                headStyles: { fillColor: [220, 38, 38] },
+                styles: { fontSize: 8 }
+            });
+
+            const visualHtml = `
+                <div class="mb-4 border-b pb-3">
+                    <h2 class="text-lg font-bold text-red-700">Laporan Rekap Barang Waste</h2>
+                    <p class="text-xs text-gray-700 mt-1"><b>Periode:</b> ${periodeLabel} | <b>Lokasi:</b> ${gudangFilter}</p>
+                    <p class="text-xs text-gray-700 mt-0.5"><b>Total Catatan:</b> ${wasteTrx.length} | <b>Total Qty Waste:</b> ${totalQty}</p>
+                </div>
+                <table class="w-full border-collapse border border-gray-300 text-xs text-left">
+                    <thead class="bg-red-700 text-white">
+                        <tr><th class="p-2 border">Tanggal</th><th class="p-2 border">Gudang</th><th class="p-2 border">Nama Barang</th><th class="p-2 border text-center">Qty</th><th class="p-2 border">Keterangan</th><th class="p-2 border text-center">Foto</th></tr>
+                    </thead>
+                    <tbody>
+                        ${wasteTrx.map((t, idx) => {
+                            const k = `${t.id_barang}_${t.tanggal}_${t.waktu}_${idx}`;
+                            const f = t.foto || state.wastePhotosMap[k] || state.wastePhotosMap[`${t.id_barang}_${t.tanggal}_${t.waktu}`] || '';
+                            return `<tr class="border-b">
+                                <td class="p-2 border">${t.tanggal} ${t.waktu}</td>
+                                <td class="p-2 border">${String(t.keterangan || '').toLowerCase().includes('cadangan') ? 'Gudang Cadangan' : 'Gudang Utama'}</td>
+                                <td class="p-2 border font-bold">${t.nama_barang}</td>
+                                <td class="p-2 border text-center font-bold text-red-600">-${t.qty}</td>
+                                <td class="p-2 border">${String(t.keterangan || '').replace(/^\[.*?\]\s*/, '') || '-'}</td>
+                                <td class="p-2 border text-center">${f ? `<img src="${f}" class="w-12 h-12 object-cover mx-auto rounded">` : '-'}</td>
+                            </tr>`;
+                        }).join('') || '<tr><td colspan="6" class="p-4 text-center text-gray-500">Belum ada data waste</td></tr>'}
+                    </tbody>
+                </table>
+            `;
+            openPdfPreview(doc, `Laporan_Waste_${new Date().toISOString().split('T')[0]}.pdf`, visualHtml);
+        }
+
+        // ==================== FITUR CEKLIS GUDANG ====================
+        function renderCeklisGudang() {
+            const todayDate = new Date().toISOString().split('T')[0];
+            const formOptions = state.ceklisForms.map(f => `<option value="${f.id}">${f.nama}</option>`).join('');
+
+            const recordsHtml = state.ceklisRecords.slice().reverse().map(r => {
+                const okCount = r.hasil.filter(h => h.status === 'OK').length;
+                return `<tr class="border-b text-sm hover:bg-gray-50">
+                    <td class="p-2 whitespace-nowrap">${r.tanggal} <span class="text-xs text-gray-400">${r.waktu || ''}</span></td>
+                    <td class="p-2 font-bold text-blue-700">${r.formNama}</td>
+                    <td class="p-2 text-xs text-gray-600">${r.suhu ? `Suhu: <b>${r.suhu}</b> | ` : ''}${okCount}/${r.hasil.length} OK</td>
+                    <td class="p-2 text-xs">${r.petugas}</td>
+                    <td class="p-2 text-center">
+                        <button onclick="previewCeklisPDF('${r.id}')" class="bg-red-100 hover:bg-red-200 text-red-700 px-2.5 py-1 rounded text-xs font-bold"><i class="fas fa-file-pdf mr-1"></i>PDF</button>
+                    </td>
+                </tr>`;
+            }).join('');
+
+            return `
+                <div class="flex flex-col lg:flex-row gap-4 h-full">
+                    <div class="w-full lg:w-1/2 bg-white rounded-xl shadow-sm border border-gray-100 p-4 overflow-y-auto max-h-full">
+                        <div class="flex flex-wrap justify-between items-center border-b pb-2 mb-3 gap-2">
+                            <h3 class="font-bold text-gray-800"><i class="fas fa-clipboard-check mr-2 text-blue-600"></i> Form Ceklis Gudang</h3>
+                            <button type="button" onclick="openAddFormCeklisModal()" class="bg-purple-600 hover:bg-purple-700 text-white px-3 py-1.5 rounded text-xs font-bold shadow-sm"><i class="fas fa-plus mr-1"></i> Form Baru</button>
+                        </div>
+
+                        <form onsubmit="submitCeklisGudang(event)">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-700 mb-1">Pilih Jenis Form Ceklis</label>
+                                    <select id="ceklisFormSelect" onchange="onCeklisFormChange()" class="w-full px-3 py-2 border rounded text-sm bg-white font-semibold text-gray-800" required>
+                                        ${formOptions}
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-700 mb-1">Tanggal Pengerjaan</label>
+                                    <input type="date" id="ceklisTanggal" class="w-full px-3 py-2 border rounded text-sm" value="${todayDate}" required>
+                                </div>
+                            </div>
+
+                            <p id="ceklisFormDesc" class="text-xs text-gray-500 bg-blue-50 p-2.5 rounded border border-blue-100 mb-3"></p>
+
+                            <div id="ceklisSuhuContainer" class="mb-3 hidden">
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Pembacaan Suhu Aktual (°C)</label>
+                                <input type="text" id="ceklisSuhuVal" placeholder="Contoh: -19.5 °C" class="w-full px-3 py-2 border rounded text-sm font-bold text-blue-700">
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Referensi / No. Dokumen / Supplier (Opsional)</label>
+                                <input type="text" id="ceklisRefVal" placeholder="Contoh: SJ-2026-001 / PT Sumber Pangan" class="w-full px-3 py-2 border rounded text-sm">
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="block text-xs font-bold text-gray-700 mb-2">Daftar Poin Pemeriksaan</label>
+                                <div id="ceklisItemsContainer" class="space-y-2"></div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Catatan Tambahan</label>
+                                <textarea id="ceklisCatatan" rows="2" class="w-full px-3 py-2 border rounded text-sm" placeholder="Catatan hasil pemeriksaan..."></textarea>
+                            </div>
+
+                            <div class="flex gap-2">
+                                <button type="button" onclick="previewDraftCeklisPDF()" class="flex-1 py-2.5 bg-red-600 text-white rounded font-bold hover:bg-red-700 shadow text-sm"><i class="fas fa-file-pdf mr-1"></i> Preview PDF Draft</button>
+                                <button type="submit" class="flex-1 py-2.5 bg-blue-600 text-white rounded font-bold hover:bg-blue-700 shadow text-sm"><i class="fas fa-save mr-1"></i> Simpan Ceklis</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="w-full lg:w-1/2 bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden flex flex-col">
+                        <div class="p-4 border-b bg-gray-50 flex justify-between items-center">
+                            <h3 class="font-semibold text-gray-700">Riwayat Ceklis Tersimpan</h3>
+                            <button onclick="exportAllCeklisPDF()" class="bg-slate-800 hover:bg-slate-900 text-white px-3 py-1.5 rounded text-xs font-bold shadow-sm"><i class="fas fa-file-pdf mr-1"></i> Rekap PDF</button>
+                        </div>
+                        <div class="flex-1 overflow-auto p-2">
+                            <table class="w-full text-left whitespace-nowrap">
+                                <thead class="bg-gray-100 text-gray-600 sticky top-0">
+                                    <tr>
+                                        <th class="p-2 font-semibold text-xs">Tanggal</th>
+                                        <th class="p-2 font-semibold text-xs">Nama Form</th>
+                                        <th class="p-2 font-semibold text-xs">Ringkasan</th>
+                                        <th class="p-2 font-semibold text-xs">Petugas</th>
+                                        <th class="p-2 font-semibold text-xs text-center">PDF</th>
+                                    </tr>
+                                </thead>
+                                <tbody>${recordsHtml || '<tr><td colspan="5" class="p-6 text-center text-sm text-gray-500">Belum ada riwayat ceklis yang disimpan</td></tr>'}</tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="modalAddCeklisForm" class="fixed inset-0 bg-black/60 hidden z-50 flex items-center justify-center p-4">
+                    <div class="bg-white rounded-xl shadow-2xl w-full max-w-md overflow-hidden modal-animate">
+                        <div class="p-4 border-b bg-gray-50 flex justify-between items-center">
+                            <h3 class="font-bold text-gray-800"><i class="fas fa-plus-circle text-purple-600 mr-2"></i>Tambah Jenis Form Ceklis</h3>
+                            <button onclick="closeModal('modalAddCeklisForm')" class="text-gray-500 hover:text-red-500"><i class="fas fa-times"></i></button>
+                        </div>
+                        <form onsubmit="saveNewCeklisForm(event)" class="p-4">
+                            <div class="mb-3">
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Nama Form Ceklis</label>
+                                <input type="text" id="newFormNama" placeholder="Contoh: 6. Form Ceklis Chiller / Suhu Ruang" class="w-full px-3 py-2 border rounded text-sm" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Deskripsi Singkat</label>
+                                <input type="text" id="newFormDesc" placeholder="Keterangan tujuan pengecekan..." class="w-full px-3 py-2 border rounded text-sm">
+                            </div>
+                            <div class="mb-3 flex items-center gap-2">
+                                <input type="checkbox" id="newFormHasSuhu" class="rounded">
+                                <label for="newFormHasSuhu" class="text-xs font-bold text-gray-700">Sertakan kolom input Suhu (°C)</label>
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Daftar Poin Ceklis (1 baris = 1 poin)</label>
+                                <textarea id="newFormItems" rows="4" class="w-full px-3 py-2 border rounded text-sm" placeholder="Contoh:&#10;Suhu sesuai standar&#10;Kebersihan rak terjaga&#10;Pintu tertutup rapat" required></textarea>
+                            </div>
+                            <div class="flex justify-end gap-2">
+                                <button type="button" onclick="closeModal('modalAddCeklisForm')" class="px-4 py-2 border rounded text-sm hover:bg-gray-50">Batal</button>
+                                <button type="submit" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded text-sm font-bold">Tambahkan Form</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            `;
+        }
+
+        function onCeklisFormChange() {
+            const formId = document.getElementById('ceklisFormSelect')?.value;
+            const formObj = state.ceklisForms.find(f => f.id === formId);
+            if (!formObj) return;
+
+            document.getElementById('ceklisFormDesc').innerText = formObj.deskripsi || 'Isi pemeriksaan sesuai kondisi aktual lapangan.';
+            const suhuBox = document.getElementById('ceklisSuhuContainer');
+            if (formObj.hasSuhu) suhuBox.classList.remove('hidden'); else suhuBox.classList.add('hidden');
+
+            const itemsHtml = formObj.items.map((itemText, idx) => `
+                <div class="p-2.5 border rounded-lg bg-gray-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <span class="text-xs font-semibold text-gray-800">${idx + 1}. ${itemText}</span>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <select id="ceklisStatus_${idx}" class="px-2 py-1 border rounded text-xs font-bold bg-white text-gray-700">
+                            <option value="OK">OK / Sesuai</option>
+                            <option value="TIDAK OK">Tidak OK</option>
+                            <option value="N/A">N/A</option>
+                        </select>
+                        <input type="text" id="ceklisNote_${idx}" placeholder="Ket..." class="w-24 px-2 py-1 border rounded text-xs">
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('ceklisItemsContainer').innerHTML = itemsHtml;
+        }
+
+        function openAddFormCeklisModal() {
+            document.getElementById('newFormNama').value = '';
+            document.getElementById('newFormDesc').value = '';
+            document.getElementById('newFormHasSuhu').checked = false;
+            document.getElementById('newFormItems').value = '';
+            document.getElementById('modalAddCeklisForm').classList.remove('hidden');
+        }
+
+        function saveNewCeklisForm(e) {
+            e.preventDefault();
+            const nama = document.getElementById('newFormNama').value.trim();
+            const desc = document.getElementById('newFormDesc').value.trim();
+            const hasSuhu = document.getElementById('newFormHasSuhu').checked;
+            const itemsRaw = document.getElementById('newFormItems').value.split('\n').map(x => x.trim()).filter(Boolean);
+
+            if (itemsRaw.length === 0) { showMessage("Perhatian", "Masukkan minimal 1 poin pemeriksaan.", "error"); return; }
+
+            const newId = 'form_custom_' + new Date().getTime();
+            state.ceklisForms.push({
+                id: newId,
+                nama: nama,
+                deskripsi: desc || 'Form ceklis operasional gudang.',
+                hasSuhu: hasSuhu,
+                items: itemsRaw
+            });
+
+            closeModal('modalAddCeklisForm');
+            switchView('ceklis');
+            const sel = document.getElementById('ceklisFormSelect');
+            if (sel) { sel.value = newId; onCeklisFormChange(); }
+            showMessage("Sukses", `Form "${nama}" berhasil ditambahkan!`, "success");
+        }
+
+        function collectCurrentCeklisData() {
+            const formId = document.getElementById('ceklisFormSelect').value;
+            const formObj = state.ceklisForms.find(f => f.id === formId);
+            const tanggal = document.getElementById('ceklisTanggal').value;
+            const suhu = formObj?.hasSuhu ? document.getElementById('ceklisSuhuVal').value.trim() : '';
+            const ref = document.getElementById('ceklisRefVal').value.trim();
+            const catatan = document.getElementById('ceklisCatatan').value.trim();
+            const now = new Date();
+            const waktu = now.toTimeString().split(' ')[0].substring(0,5);
+
+            const hasil = (formObj?.items || []).map((itemText, idx) => ({
+                pertanyaan: itemText,
+                status: document.getElementById(`ceklisStatus_${idx}`)?.value || 'OK',
+                keterangan: document.getElementById(`ceklisNote_${idx}`)?.value.trim() || '-'
+            }));
+
+            return {
+                id: 'CHK-' + now.getTime(),
+                formId: formId,
+                formNama: formObj ? formObj.nama : formId,
+                tanggal: tanggal,
+                waktu: waktu,
+                suhu: suhu,
+                ref: ref,
+                catatan: catatan,
+                petugas: state.user.username,
+                hasil: hasil
+            };
+        }
+
+        function submitCeklisGudang(e) {
+            e.preventDefault();
+            const record = collectCurrentCeklisData();
+            showConfirm("Simpan Ceklis", `Simpan hasil "${record.formNama}" untuk tanggal ${record.tanggal}?`, async () => {
+                showLoading(true, "Menyimpan Ceklis...");
+                const res = await fetchGAS('saveCeklis', record);
+                if (res.status === 'success') {
+                    await loadAppData();
+                    showMessage("Sukses", "Hasil ceklis gudang berhasil disimpan ke Supabase!", "success");
+                    switchView('ceklis');
+                } else {
+                    showMessage("Gagal", res.message || "Gagal menyimpan ceklis ke Supabase.", "error");
+                }
+                showLoading(false);
+            });
+        }
+
+        function renderCeklisDocumentPDF(record) {
+            const doc = new window.jspdf.jsPDF();
+            doc.setFontSize(14);
+            doc.text(record.formNama.toUpperCase(), 14, 16);
+            doc.setFontSize(10);
+            doc.text(`Tanggal Pengerjaan : ${record.tanggal} ${record.waktu || ''}`, 14, 24);
+            doc.text(`Petugas Pemeriksa  : ${record.petugas}`, 14, 30);
+            let nextY = 36;
+            if (record.suhu) { doc.text(`Suhu Aktual        : ${record.suhu}`, 14, nextY); nextY += 6; }
+            if (record.ref) { doc.text(`Referensi / Dok    : ${record.ref}`, 14, nextY); nextY += 6; }
+
+            const rows = record.hasil.map((h, i) => [i + 1, h.pertanyaan, h.status, h.keterangan || '-']);
+            doc.autoTable({
+                head: [['No', 'Poin Pemeriksaan', 'Status', 'Keterangan']],
+                body: rows,
+                startY: nextY + 2,
+                theme: 'grid',
+                headStyles: { fillColor: [30, 41, 59] },
+                styles: { fontSize: 9 }
+            });
+
+            const finalY = doc.lastAutoTable.finalY + 8;
+            doc.text(`Catatan: ${record.catatan || '-'}`, 14, finalY);
+
+            const visualHtml = `
+                <div class="border-b-2 border-slate-800 pb-3 mb-4">
+                    <h2 class="text-lg font-bold text-slate-900">${record.formNama}</h2>
+                    <p class="text-xs text-gray-600 mt-1"><b>Tanggal:</b> ${record.tanggal} ${record.waktu || ''} | <b>Petugas:</b> ${record.petugas}</p>
+                    ${record.suhu ? `<p class="text-xs text-blue-700 font-bold mt-0.5">Suhu Aktual: ${record.suhu}</p>` : ''}
+                    ${record.ref ? `<p class="text-xs text-gray-700 mt-0.5"><b>Referensi:</b> ${record.ref}</p>` : ''}
+                </div>
+                <table class="w-full border-collapse border border-gray-300 text-xs text-left mb-4">
+                    <thead class="bg-slate-800 text-white">
+                        <tr><th class="p-2 border w-10 text-center">No</th><th class="p-2 border">Poin Pemeriksaan</th><th class="p-2 border w-24 text-center">Status</th><th class="p-2 border">Keterangan</th></tr>
+                    </thead>
+                    <tbody>
+                        ${record.hasil.map((h, i) => `
+                            <tr class="border-b">
+                                <td class="p-2 border text-center">${i + 1}</td>
+                                <td class="p-2 border font-medium">${h.pertanyaan}</td>
+                                <td class="p-2 border text-center font-bold ${h.status === 'OK' ? 'text-green-600' : 'text-red-600'}">${h.status}</td>
+                                <td class="p-2 border">${h.keterangan || '-'}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+                <div class="p-3 bg-gray-50 rounded border text-xs">
+                    <b>Catatan Tambahan:</b> ${record.catatan || '-'}
+                </div>
+            `;
+            openPdfPreview(doc, `${record.formNama.replace(/[^a-zA-Z0-9]/g, '_')}_${record.tanggal}.pdf`, visualHtml);
+        }
+
+        function previewDraftCeklisPDF() {
+            const draft = collectCurrentCeklisData();
+            renderCeklisDocumentPDF(draft);
+        }
+
+        function previewCeklisPDF(id) {
+            const record = state.ceklisRecords.find(r => r.id === id);
+            if (record) renderCeklisDocumentPDF(record);
+        }
+
+        function exportAllCeklisPDF() {
+            const formFilter = currentReportTab === 'ceklis' ? (document.getElementById('filterCeklisForm')?.value || 'Semua') : 'Semua';
+            const tMulai = currentReportTab === 'ceklis' ? document.getElementById('filterTglMulai')?.value : '';
+            const tAkhir = currentReportTab === 'ceklis' ? document.getElementById('filterTglAkhir')?.value : '';
+
+            let records = state.ceklisRecords || [];
+            if (formFilter !== 'Semua') records = records.filter(r => r.formId === formFilter);
+            if (tMulai) records = records.filter(r => r.tanggal >= tMulai);
+            if (tAkhir) records = records.filter(r => r.tanggal <= tAkhir);
+            records = [...records].sort((a,b) => (b.tanggal + (b.waktu || '')).localeCompare(a.tanggal + (a.waktu || '')));
+
+            let periodeLabel = 'Semua Tanggal';
+            if (tMulai && tAkhir) periodeLabel = `${tMulai} s/d ${tAkhir}`;
+            else if (tMulai) periodeLabel = `Mulai ${tMulai}`;
+            else if (tAkhir) periodeLabel = `Sampai ${tAkhir}`;
+
+            const doc = new window.jspdf.jsPDF('l');
+            doc.setFontSize(14);
+            doc.text("Rekapitulasi Ceklis Operasional Gudang", 14, 15);
+            doc.setFontSize(10);
+            doc.text(`Periode: ${periodeLabel} | Total Dokumen: ${records.length}`, 14, 21);
+
+            const rows = records.map(r => {
+                const okCount = r.hasil.filter(h => h.status === 'OK').length;
+                return [r.tanggal, r.formNama, r.suhu || '-', `${okCount}/${r.hasil.length} OK`, r.catatan || '-', r.petugas];
+            });
+
+            doc.autoTable({
+                head: [['Tanggal', 'Nama Form', 'Suhu', 'Hasil', 'Catatan', 'Petugas']],
+                body: rows,
+                startY: 26,
+                theme: 'grid',
+                headStyles: { fillColor: [15, 118, 110] },
+                styles: { fontSize: 8 }
+            });
+
+            const visualHtml = `
+                <div class="mb-4 border-b pb-3">
+                    <h2 class="text-lg font-bold text-teal-800">Rekapitulasi Ceklis Operasional Gudang</h2>
+                    <p class="text-xs text-gray-700 mt-1"><b>Periode:</b> ${periodeLabel} | <b>Total Dokumen:</b> ${records.length}</p>
+                </div>
+                <table class="w-full border-collapse border border-gray-300 text-xs text-left">
+                    <thead class="bg-teal-700 text-white">
+                        <tr><th class="p-2 border">Tanggal</th><th class="p-2 border">Nama Form</th><th class="p-2 border">Suhu</th><th class="p-2 border text-center">Hasil</th><th class="p-2 border">Catatan</th><th class="p-2 border">Petugas</th></tr>
+                    </thead>
+                    <tbody>
+                        ${rows.map(r => `<tr class="border-b">${r.map((c, idx) => `<td class="p-2 border ${idx === 3 ? 'text-center font-bold' : ''}">${c}</td>`).join('')}</tr>`).join('') || '<tr><td colspan="6" class="p-4 text-center text-gray-500">Belum ada data ceklis</td></tr>'}
+                    </tbody>
+                </table>
+            `;
+            openPdfPreview(doc, `Rekap_Ceklis_Gudang_${new Date().toISOString().split('T')[0]}.pdf`, visualHtml);
+        }
+    </script>
+</body>
+</html>
